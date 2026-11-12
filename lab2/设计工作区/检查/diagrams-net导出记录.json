@@ -1,0 +1,142 @@
+[
+  {
+    "id": "UI01",
+    "page": 1,
+    "file": "UI01_活动查询.png",
+    "exitCode": 0,
+    "bytes": 415794
+  },
+  {
+    "id": "UI02",
+    "page": 2,
+    "file": "UI02_活动详情.png",
+    "exitCode": 0,
+    "bytes": 476262
+  },
+  {
+    "id": "UI03",
+    "page": 3,
+    "file": "UI03_报名确认.png",
+    "exitCode": 0,
+    "bytes": 408874
+  },
+  {
+    "id": "UI04",
+    "page": 4,
+    "file": "UI04_模拟支付.png",
+    "exitCode": 0,
+    "bytes": 430981
+  },
+  {
+    "id": "UI05",
+    "page": 5,
+    "file": "UI05_我的票夹.png",
+    "exitCode": 0,
+    "bytes": 482263
+  },
+  {
+    "id": "UI06",
+    "page": 6,
+    "file": "UI06_候补消息.png",
+    "exitCode": 0,
+    "bytes": 457934
+  },
+  {
+    "id": "UI07",
+    "page": 7,
+    "file": "UI07_组织认证.png",
+    "exitCode": 0,
+    "bytes": 423871
+  },
+  {
+    "id": "UI08",
+    "page": 8,
+    "file": "UI08_活动管理.png",
+    "exitCode": 0,
+    "bytes": 447365
+  },
+  {
+    "id": "UI09",
+    "page": 9,
+    "file": "UI09_活动编辑.png",
+    "exitCode": 0,
+    "bytes": 391544
+  },
+  {
+    "id": "UI10",
+    "page": 10,
+    "file": "UI10_检票授权.png",
+    "exitCode": 0,
+    "bytes": 404056
+  },
+  {
+    "id": "UI11",
+    "page": 11,
+    "file": "UI11_名单统计.png",
+    "exitCode": 0,
+    "bytes": 457918
+  },
+  {
+    "id": "UI12",
+    "page": 12,
+    "file": "UI12_取消处置.png",
+    "exitCode": 0,
+    "bytes": 495196
+  },
+  {
+    "id": "UI13",
+    "page": 13,
+    "file": "UI13_审核工作台.png",
+    "exitCode": 0,
+    "bytes": 470017
+  },
+  {
+    "id": "UI14",
+    "page": 14,
+    "file": "UI14_操作日志.png",
+    "exitCode": 0,
+    "bytes": 448132
+  },
+  {
+    "id": "UI15",
+    "page": 15,
+    "file": "UI15_手机验票.png",
+    "exitCode": 0,
+    "bytes": 213259
+  },
+  {
+    "id": "UI05B",
+    "page": 16,
+    "file": "UI05B_退票确认.png",
+    "exitCode": 0,
+    "bytes": 307411
+  },
+  {
+    "id": "UI05C",
+    "page": 17,
+    "file": "UI05C_退款进度.png",
+    "exitCode": 0,
+    "bytes": 317575
+  },
+  {
+    "id": "UI13B",
+    "page": 18,
+    "file": "UI13B_组织认证审核.png",
+    "exitCode": 0,
+    "bytes": 425176
+  },
+  {
+    "id": "UI15B",
+    "page": 19,
+    "file": "UI15B_重复验票.png",
+    "exitCode": 0,
+    "bytes": 214051
+  },
+  {
+    "id": "UI15C",
+    "page": 20,
+    "file": "UI15C_断网验票.png",
+    "exitCode": 0,
+    "bytes": 224006
+  }
+]

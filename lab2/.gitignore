@@ -1,0 +1,6 @@
+/tools/
+/tmp/
+/node_modules/
+__pycache__/
+*.pyc
+*.zip

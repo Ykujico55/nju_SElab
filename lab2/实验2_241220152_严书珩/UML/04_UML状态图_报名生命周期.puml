@@ -1,0 +1,82 @@
+@startuml
+title 活动票务与报名系统 · 状态图\n一条报名明细的生命周期
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 13
+skinparam dpi 150
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam ArrowColor #52677E
+skinparam state {
+  BackgroundColor #EFF5FB
+  BorderColor #496B8E
+  FontColor #243B53
+}
+skinparam note {
+  BackgroundColor #F5F7FA
+  BorderColor #9EB0C2
+}
+
+state "待支付" as Pending
+state "待核实" as Unknown
+state "已报名" as Enrolled
+state "已签到" as CheckedIn
+state "已过期（缺席）" as Expired
+state "退款中" as Refunding
+state "已退款" as Refunded
+state "已取消" as Cancelled
+
+[*] --> Pending : 付费：校验与原子占额成功
+[*] --> Enrolled : 免费：占额成功并签发唯一凭证
+Pending --> Enrolled : 有效期内付款且仍可履约\n预占→占用；唯一出票
+Pending --> Unknown : 支付结果不明\n保留预占与限购
+Pending --> Cancelled : 取消或超时 [已确定未付]\n立即释放预占，候补优先
+Pending --> Refunding : 已付款但超期/取消/不可履约\n不得出票，启动补偿退款
+Unknown --> Enrolled : 核实有效付款且无取消意图\n且仍可履约
+Unknown --> Cancelled : 核实未付且应取消\n释放预占，候补优先
+Unknown --> Refunding : 已付款且有取消意图\n或迟付/不可履约
+Unknown --> Unknown : 结果仍不明\n持久化并等待重试
+Enrolled --> CheckedIn : 授权且时间有效；原子核销成功
+Enrolled --> Expired : 场次结束且未核销
+Enrolled --> Cancelled : 免费且允许取消\n凭证失效，名额冻结2分钟
+Enrolled --> Refunding : 付费且允许取消\n凭证立即失效，占用→冻结
+Refunding --> Refunding : 退款失败/结果不明\n保持未完成，禁止核销
+Refunding --> Refunded : 确认全额退款成功\n释放限购；适用名额继续冻结2分钟
+Cancelled --> Refunding : 后发现迟到付款：仅补偿\n不恢复入场权，不重复释放名额
+
+note left of Pending
+  普通支付截止 = min(占额时间+15分钟, 报名截止)。
+  候补支付截止 = min(递补时间+5分钟, 报名截止)。
+  报名窗口：[报名开始, 报名截止)。
+  REQ-006、REQ-009
+end note
+
+note right of Enrolled
+  “允许个人取消”：本人、未核销、报名截止前。
+  管理取消：有权限、有原因、对应场次开始前；
+  整体活动取消须早于所有场次开始。
+  取消对象的名额仅留账，不重新出售。
+  REQ-008、REQ-011
+end note
+
+note bottom of Expired
+  已签到与已过期都仍占容量及限购。
+  缺席不补签、不处罚、不自动退款。
+  已签到禁止个人退票。REQ-005、REQ-010、REQ-013
+end note
+
+note bottom of Refunding
+  普通退款中：名额分类为冻结，限购尚未释放。
+  已取消后迟付的补偿不得重新占额或再次放票。
+  状态、凭证、容量账、限购及交易记录必须一起核对。
+  重复/乱序通知幂等；旧请求不能重新激活失效凭证。
+  REQ-005、REQ-007、REQ-017
+end note
+
+legend bottom left
+  终态保留业务历史，不删除数据；未画终止圆点表示仍可查询。
+  所有转换都有服务端状态前置条件、权限校验和日志。
+  依赖恢复后60秒内完成适用补偿；退款依赖未恢复不假报完成。
+endlegend
+footer 设计基线：我的前置lab1/requirement.md · REQ-005～REQ-011、REQ-013、REQ-017
+@enduml

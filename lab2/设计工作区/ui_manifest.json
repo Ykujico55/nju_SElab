@@ -1,0 +1,162 @@
+[
+  {
+    "id": "UI01",
+    "name": "活动查询",
+    "width": 1440,
+    "height": 1040,
+    "file": "UI01_活动查询.svg",
+    "elements": 86
+  },
+  {
+    "id": "UI02",
+    "name": "冬日设计分享会",
+    "width": 1440,
+    "height": 1040,
+    "file": "UI02_活动详情.svg",
+    "elements": 70
+  },
+  {
+    "id": "UI03",
+    "name": "确认报名信息",
+    "width": 1440,
+    "height": 1040,
+    "file": "UI03_报名确认.svg",
+    "elements": 61
+  },
+  {
+    "id": "UI04",
+    "name": "模拟支付",
+    "width": 1440,
+    "height": 1040,
+    "file": "UI04_模拟支付.svg",
+    "elements": 55
+  },
+  {
+    "id": "UI05",
+    "name": "我的票夹",
+    "width": 1440,
+    "height": 1040,
+    "file": "UI05_我的票夹.svg",
+    "elements": 281
+  },
+  {
+    "id": "UI06",
+    "name": "候补与消息",
+    "width": 1440,
+    "height": 1040,
+    "file": "UI06_候补消息.svg",
+    "elements": 63
+  },
+  {
+    "id": "UI07",
+    "name": "组织认证",
+    "width": 1440,
+    "height": 1040,
+    "file": "UI07_组织认证.svg",
+    "elements": 62
+  },
+  {
+    "id": "UI08",
+    "name": "活动管理",
+    "width": 1440,
+    "height": 1040,
+    "file": "UI08_活动管理.svg",
+    "elements": 87
+  },
+  {
+    "id": "UI09",
+    "name": "编辑活动",
+    "width": 1440,
+    "height": 1040,
+    "file": "UI09_活动编辑.svg",
+    "elements": 87
+  },
+  {
+    "id": "UI10",
+    "name": "检票授权",
+    "width": 1440,
+    "height": 1040,
+    "file": "UI10_检票授权.svg",
+    "elements": 63
+  },
+  {
+    "id": "UI11",
+    "name": "名单与容量统计",
+    "width": 1440,
+    "height": 1040,
+    "file": "UI11_名单统计.svg",
+    "elements": 98
+  },
+  {
+    "id": "UI12",
+    "name": "取消与退款处置",
+    "width": 1440,
+    "height": 1040,
+    "file": "UI12_取消处置.svg",
+    "elements": 95
+  },
+  {
+    "id": "UI13",
+    "name": "审核工作台",
+    "width": 1440,
+    "height": 1040,
+    "file": "UI13_审核工作台.svg",
+    "elements": 78
+  },
+  {
+    "id": "UI14",
+    "name": "操作日志",
+    "width": 1440,
+    "height": 1040,
+    "file": "UI14_操作日志.svg",
+    "elements": 87
+  },
+  {
+    "id": "UI15",
+    "name": "手机验票",
+    "width": 430,
+    "height": 932,
+    "file": "UI15_手机验票.svg",
+    "elements": 233
+  },
+  {
+    "id": "UI05B",
+    "name": "确认退票",
+    "width": 1440,
+    "height": 1040,
+    "file": "UI05B_退票确认.svg",
+    "elements": 38
+  },
+  {
+    "id": "UI05C",
+    "name": "退款处理进度",
+    "width": 1440,
+    "height": 1040,
+    "file": "UI05C_退款进度.svg",
+    "elements": 40
+  },
+  {
+    "id": "UI13B",
+    "name": "组织认证审核",
+    "width": 1440,
+    "height": 1040,
+    "file": "UI13B_组织认证审核.svg",
+    "elements": 64
+  },
+  {
+    "id": "UI15B",
+    "name": "重复验票",
+    "width": 430,
+    "height": 932,
+    "file": "UI15B_重复验票.svg",
+    "elements": 233
+  },
+  {
+    "id": "UI15C",
+    "name": "断网验票",
+    "width": 430,
+    "height": 932,
+    "file": "UI15C_断网验票.svg",
+    "elements": 233
+  }
+]

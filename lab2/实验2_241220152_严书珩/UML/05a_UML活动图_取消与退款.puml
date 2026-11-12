@@ -1,0 +1,69 @@
+@startuml
+title 活动票务与报名系统 · 活动图（一）\n个人取消与退款后的名额处理
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 13
+skinparam dpi 150
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam ArrowColor #52677E
+skinparam activity {
+  BackgroundColor #EFF5FB
+  BorderColor #496B8E
+  DiamondBackgroundColor #DCEAF7
+  DiamondBorderColor #496B8E
+}
+skinparam note {
+  BackgroundColor #F5F7FA
+  BorderColor #9EB0C2
+}
+
+start
+partition "取消与退款" {
+  :收到个人取消请求或未付超时任务;
+  :校验身份/所属参与者、请求幂等、当前状态;
+  if (重复请求或不允许取消？) then (是)
+    :返回原结果或明确拒绝；记录日志;
+    stop
+  endif
+  if (支付结果不明？) then (是)
+    :记录取消意图；保留预占与限购；核实支付;
+    if (结果仍不明？) then (是)
+      :保持待核实并持久化重试任务;
+      stop
+    endif
+  endif
+  if (待支付/待核实且确定未付？) then (是)
+    :原子转已取消；释放限购；
+将预占名额交给分配流程（不等2分钟）;
+  else (免费已报名或已经付款)
+    if (付费且已经付款？) then (是)
+      :原子转退款中、凭证失效；
+占用/预占转冻结，保留限购;
+      :发起全额模拟退款（交易幂等）;
+      if (退款未确认成功？) then (是)
+        :保留退款中/冻结；展示未完成；
+持久化失败重试，不提前放票;
+        stop
+      endif
+      :原子转已退款并释放限购;
+    else (免费)
+      :原子转已取消，凭证失效；
+释放限购，占用转冻结;
+    endif
+    :记录冻结到期时间 = 成功退回时刻 + 2分钟;
+    :后台到期任务接手；冻结未到期不公开;
+  endif
+  :进入候补优先分配流程（见活动图二）；
+任务与容量账更新必须幂等;
+  stop
+}
+
+legend bottom left
+  REQ-005～REQ-009、REQ-013、REQ-017。
+  个人退票：本人、报名截止前、未核销；确定未付可取消。
+  已取消后发现迟付只作补偿；原名额若已释放，不能重复释放。
+  退款失败恢复后继续原任务，不能重新创建第二笔成功退款。
+endlegend
+footer 设计基线：我的前置lab1/requirement.md · 关键状态与容量变化均持久化并记录日志
+@enduml

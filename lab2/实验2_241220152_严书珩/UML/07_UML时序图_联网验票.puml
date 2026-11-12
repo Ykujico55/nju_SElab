@@ -1,0 +1,79 @@
+@startuml
+title 活动票务与报名系统 · 时序图（二）\n活动授权下的联网核销
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 13
+skinparam dpi 150
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 250
+skinparam BoxPadding 8
+hide footbox
+skinparam ArrowColor #52677E
+skinparam sequence {
+  ParticipantBackgroundColor #EFF5FB
+  ParticipantBorderColor #496B8E
+  LifeLineBorderColor #9EB0C2
+  GroupBackgroundColor #F5F8FC
+  GroupBorderColor #9EB0C2
+}
+skinparam note {
+  BackgroundColor #F5F7FA
+  BorderColor #9EB0C2
+}
+
+actor "检票人员" as Inspector
+boundary "手机验票页" as UI
+control "验票服务" as Service
+database "事务数据库" as DB
+control "场次结束任务" as Job
+
+Inspector -> UI : 选择获授权活动，扫描凭证
+alt 离线或服务端不可达
+  UI --> Inspector : 核验失败，请联网重试；不得提示放行成功
+else 联网可请求
+  UI -> Service : 账号会话 + 活动/场次 + 凭证 + 请求编号
+  Service -> DB : 开启事务；读取身份、活动授权与凭证签发记录
+  note over Service,DB
+    用服务端签发记录判定真伪，不以二维码能解析为准。
+    验证活动授权未失效、凭证属于所选场次，相关对象均未取消。
+    服务端时间必须满足：场次开始 <= now < 场次结束。
+  end note
+  alt 无授权 / 未签发 / 被篡改 / 时间无效 / 对象已取消
+    Service -> DB : 结束业务事务；追加拒绝日志（不含完整证件号）
+    Service --> UI : 拒绝核销及原因
+    UI --> Inspector : 红色失败提示；不得放行
+  else 初步校验通过
+    Service -> DB : 条件更新：凭证未使用且有效、明细=已报名\n原子标记已使用及已签到，写入核销时间与日志
+    alt 成功更新一条
+      DB --> Service : 提交成功
+      Service --> UI : 本次核销成功
+      UI --> Inspector : 绿色成功提示，显示场次与脱敏票信息
+    else 未更新（并发扫码或状态变化）
+      DB --> Service : 当前已使用/退款中/已取消/已过期等状态
+      Service -> DB : 追加本次拒绝日志；不增加签到数
+      Service --> UI : 已使用或失效，拒绝再次核销
+      UI --> Inspector : 明确失败提示
+    end
+  end
+end
+
+note over Service,DB
+  原图与截图、两台终端并发扫描，累计最多一次成功。
+  重复扫码显示已使用；响应丢失后的重试不能再次记签到。
+  检票员无名单导出和日志查询权限；核销行为仍必须留痕。
+  核销只改变占用子状态，容量不增加也不重复计数。
+end note
+
+group 场次结束后的自动处理
+  Job -> DB : 幂等筛选结束场次中仍为已报名的未用明细
+  Job -> DB : 原子转已过期；凭证失效；记录缺席与日志
+  note right of Job
+    缺席仍占原名额及限购。
+    不补签、不处罚、不自动退款。
+    活动全部结束后检票授权失效。
+  end note
+end
+footer 设计基线：我的前置lab1/requirement.md · REQ-001、REQ-007、REQ-010、REQ-013～REQ-016
+@enduml

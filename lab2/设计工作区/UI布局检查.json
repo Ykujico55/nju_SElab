@@ -1,0 +1,82 @@
+[
+  {
+    "file": "UI01_活动查询.svg",
+    "issues": []
+  },
+  {
+    "file": "UI02_活动详情.svg",
+    "issues": []
+  },
+  {
+    "file": "UI03_报名确认.svg",
+    "issues": []
+  },
+  {
+    "file": "UI04_模拟支付.svg",
+    "issues": []
+  },
+  {
+    "file": "UI05_我的票夹.svg",
+    "issues": []
+  },
+  {
+    "file": "UI06_候补消息.svg",
+    "issues": []
+  },
+  {
+    "file": "UI07_组织认证.svg",
+    "issues": []
+  },
+  {
+    "file": "UI08_活动管理.svg",
+    "issues": []
+  },
+  {
+    "file": "UI09_活动编辑.svg",
+    "issues": []
+  },
+  {
+    "file": "UI10_检票授权.svg",
+    "issues": []
+  },
+  {
+    "file": "UI11_名单统计.svg",
+    "issues": []
+  },
+  {
+    "file": "UI12_取消处置.svg",
+    "issues": []
+  },
+  {
+    "file": "UI13_审核工作台.svg",
+    "issues": []
+  },
+  {
+    "file": "UI14_操作日志.svg",
+    "issues": []
+  },
+  {
+    "file": "UI15_手机验票.svg",
+    "issues": []
+  },
+  {
+    "file": "UI05B_退票确认.svg",
+    "issues": []
+  },
+  {
+    "file": "UI05C_退款进度.svg",
+    "issues": []
+  },
+  {
+    "file": "UI13B_组织认证审核.svg",
+    "issues": []
+  },
+  {
+    "file": "UI15B_重复验票.svg",
+    "issues": []
+  },
+  {
+    "file": "UI15C_断网验票.svg",
+    "issues": []
+  }
+]
