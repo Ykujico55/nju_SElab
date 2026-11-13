@@ -8,7 +8,7 @@ const out=path.resolve(here,'../实验2_241220152_严书珩/UI界面');
 fs.mkdirSync(out,{recursive:true});
 const C={bg:'#F3F6FB',ink:'#172B4D',muted:'#62738C',line:'#DCE4EE',blue:'#315DE0',pale:'#ECF1FF',nav:'#142744',navMuted:'#9EB1CF',green:'#078472',greenBg:'#E6F6F1',orange:'#AA600A',orangeBg:'#FFF3DE',red:'#BC3D4B',redBg:'#FCECEF',white:'#FFFFFF'};
 const pages=[];let p;
-function page(id,name,role='participant',active='',subtitle=''){p={id,name,w:1440,h:1040,els:[]};pages.push(p);shell(role,active,name,subtitle);return p;}
+function page(id,name,role='participant',active='',subtitle='',height=1040){p={id,name,w:1440,h:height,els:[]};pages.push(p);shell(role,active,name,subtitle);return p;}
 function rect(x,y,w,h,fill=C.white,stroke='none',r=0){p.els.push({type:'rect',x,y,w,h,fill,stroke,r});}
 function text(x,y,w,str,size=16,color=C.ink,bold=false,align='left'){const lines=String(str).split('\n');p.els.push({type:'text',x,y,w,h:lines.length*size*1.5+4,lines,size,color,bold,align});}
 function line(x,y,w,color=C.line){rect(x,y,w,1,color);}
@@ -68,11 +68,13 @@ page('08','活动管理','organizer','活动管理','管理本组织活动的发
 stat(264,202,266,'进行中的报名','2','本组织活动');stat(554,202,266,'待审核活动','1','可撤回后修改');stat(844,202,266,'草稿','1','继续完善信息');stat(1134,202,266,'本月已结束','3','查看历史记录',C.green);
 card(264,348,1136,594);tab(288,374,150,['全部活动','草稿','待审核','已发布']);btn(1210,367,166,'创建活动');table(288,446,1088,[['活动名称 / 场次',370],['状态',160],['报名情况',190],['当前版本',140],['操作',228]],[['冬日设计分享会\n12月05日 14:00–16:00',{text:'已发布 · 已开售',color:C.green},'体验票余12 / 共创票售罄','v3 · 已锁定',{text:'查看详情  /  管理',color:C.blue}],['纸上城市 · 创作沙龙\n12月19日 14:00–16:00',{text:'已发布 · 未开售',color:C.blue},'11月20日 10:00开售','v2 · 已审核',{text:'修改并重新送审',color:C.blue}],['校园声音采集计划\n12月12日 09:30–11:30',{text:'待审核',color:C.orange},'审核提交 11月10日','v1',{text:'查看  /  撤回',color:C.blue}],['春日创作工作坊\n2027年03月20日 14:00',{text:'草稿',color:C.muted},'尚未公开','v1',{text:'继续编辑',color:C.blue}]],92);note(288,871,1088,'已开售活动的配置已锁定；仍可管理名单、检票授权和符合条件的取消处置。','blue',46);
 
-page('09','编辑活动','organizer','活动管理','春日创作工作坊 · 草稿 v1  ·  最近保存 2026-11-12 13:50');
+page('09','编辑活动','organizer','活动管理','春日创作工作坊 · 草稿 v1 · 2026-11-13 10:00',1260);
 btn(1068,110,140,'保存草稿','secondary');btn(1224,110,176,'提交审核');
-card(264,202,1136,208);title(288,224,1088,'基本信息');field(288,277,528,'活动名称','春日创作工作坊');field(840,277,536,'活动地点','创新中心 · 共创教室');
-card(264,434,1136,332);title(288,457,1088,'场次与票种');field(288,509,334,'场次开始','2027-03-20 14:00');field(646,509,334,'场次结束','2027-03-20 17:00');field(1004,509,372,'场次容量','60');table(288,613,1088,[['票种名称',270],['票价',180],['分配容量',200],['说明',260],['操作',178]],[['普通票','¥ 0.00','40','免费报名',{text:'编辑',color:C.blue}],['材料票','¥ 25.00','20','含手作材料',{text:'编辑',color:C.blue}]],48);
-card(264,790,1136,206);field(288,814,246,'报名开始','2027-03-01 10:00');field(558,814,246,'报名截止','2027-03-19 18:00');field(828,814,246,'实名方式','实名报名  ⌄');field(1098,814,278,'每人每场限购','1');text(288,913,1088,'举办证明：春日工作坊场地许可.pdf  ·  已上传     |     活动简介：用纸张与色彩完成一件小作品。',15,C.muted);text(288,956,1088,'提交须距活动开始至少14天；管理员在提交后7个工作日内完成活动审核。',14,C.blue);
+card(264,202,1136,244);title(288,220,1088,'基本信息');field(288,270,380,'活动名称','春日创作工作坊');field(688,270,396,'活动地点','创新中心 · 共创教室');field(1104,270,272,'实名方式','实名报名  ⌄');
+text(288,358,680,'活动简介',15,C.muted);rect(288,385,680,42,C.white,C.line,7);text(302,394,652,'用纸张与色彩完成一件小作品。',16);text(994,358,382,'举办证明：下午场场地许可.pdf',14,C.muted);btn(994,388,154,'选择证明','secondary',36);text(1162,397,214,'上午场证明待补充',13,C.orange);
+card(264,466,1136,244);title(288,487,700,'场次列表 · 已创建 2 个场次');btn(1204,482,172,'新增场次');table(288,535,1088,[['场次',160],['日期与起止时间',320],['容量',130],['票种数',120],['操作',358]],[['上午场','03月20日 10:00–12:00','40','1',{text:'选择配置  /  删除',color:C.blue}],['下午场','03月20日 14:00–17:00','60','2',{text:'当前选中  /  删除',color:C.blue}]],58);
+card(264,730,1136,500);title(288,751,700,'下午场配置');btn(1204,746,172,'新增票种');field(288,802,272,'场次开始','2027-03-20 14:00');field(580,802,272,'场次结束','2027-03-20 17:00');field(872,802,180,'场次容量','60');field(1072,802,304,'每人每场限购','1');field(288,902,440,'报名开始','2027-03-08 10:00');field(752,902,440,'报名截止','2027-03-19 18:00');
+table(288,1004,1088,[['票种名称',270],['票价',180],['分配容量',200],['说明',260],['操作',178]],[['普通票','¥ 0.00','40','免费报名',{text:'编辑 / 删除',color:C.blue}],['材料票','¥ 25.00','20','含手作材料',{text:'编辑 / 删除',color:C.blue}]],50);text(288,1174,1088,'已分配 60 / 场次容量 60，未分配 0。最早开售为03月01日10:00，届时整版锁定。',15,C.blue);
 
 page('10','检票授权','organizer','检票授权','按活动授权检票人员，授权在活动结束后失效。');
 card(264,202,1136,168);field(288,225,650,'选择活动','冬日设计分享会  /  12月05日 14:00–16:00');btn(1190,253,186,'添加检票人员');text(288,325,1060,'授权范围覆盖本活动的有效票种；仅取消某个票种不影响其他票种的验票授权。',15,C.muted);
@@ -91,8 +93,8 @@ card(264,592,1136,402);title(288,617,800,'处理明细');btn(1172,611,204,'重�
 
 page('13','审核工作台','admin','审核工作台','审核组织认证和活动版本，记录处理意见。');
 stat(264,202,354,'待审组织认证','3','按提交时间排序');stat(642,202,354,'待审活动','5','按活动当前版本审核');stat(1020,202,380,'今日已处理','8','所有处理保留记录',C.green);
-card(264,348,1136,178);tab(288,372,168,['活动审核','组织认证']);text(288,424,660,'校园声音采集计划 · 待审 v1',23,C.ink,true);text(288,469,900,'提交：2026-11-10 10:00  ·  场次：2026-12-12 09:30–11:30  ·  星河创客社',15,C.muted);pill(1240,430,136,'审核期限内',C.green,C.greenBg);
-card(264,550,710,444);title(288,574,662,'当前版本核对');table(288,633,662,[['检查项目',234],['提交内容',428]],[['组织认证','已通过，组织证明可查'],['时间配置','报名11-20至12-11，场次12-12'],['场次与票种','1个场次 / 2个票种 / 总容量80'],['举办证明','校园场地许可.pdf'],['实名与限购','实名，每人每场1个名额']],51);text(288,950,662,'通过后直接发布当前版本；待审稿须撤回后修改。',14,C.muted);
+card(264,348,1136,178);tab(288,372,168,['活动审核','组织认证']);text(288,424,660,'春日创作工作坊 · 待审 v2',23,C.ink,true);text(288,469,900,'提交：2026-11-13 10:45 · 场次：2027-03-20 上午 / 下午 · 星河创客社',15,C.muted);pill(1240,430,136,'审核期限内',C.green,C.greenBg);
+card(264,550,710,444);title(288,574,662,'当前版本核对');table(288,633,662,[['检查项目',234],['提交内容',428]],[['组织认证','已通过，组织证明可查'],['时间配置','最早03-01开售，03-20举办'],['场次与票种','2个场次 / 3个票种 / 合计容量100'],['举办证明','上午场许可.pdf、下午场许可.pdf'],['实名与限购','实名，每人每场1个名额']],51);text(288,950,662,'重审精确版本v2；通过即发布，最早开售锁定整版。',14,C.muted);
 card(998,550,402,444);title(1022,574,354,'审核意见');text(1022,629,354,'已核对组织证明、时间与容量配置，\n活动内容符合发布要求。',16,C.ink);rect(1022,684,354,129,'#F8FAFD',C.line,7);text(1036,698,326,'填写审核意见…\n驳回时请明确需要修改的内容。',15,C.muted);btn(1022,850,168,'驳回','secondary');btn(1208,850,168,'通过并发布');text(1022,923,354,'组织认证标签页同样支持材料查看、\n通过与填写原因后驳回。',13,C.muted);
 
 page('14','操作日志','organizer','操作日志','仅显示星河创客社的数据，保留成功与失败操作记录。');
@@ -155,7 +157,53 @@ replaceOn('06','冬日设计分享会','周末创客开放日');
 replaceOn('06','纸上城市 · 标准票','校园夜间观星 · 标准票');
 replaceOn('06','校园声音采集','校园植物观察');
 for(const pg of pages)for(const e of pg.els)if(e.lines)e.lines=e.lines.map(s=>s.replaceAll('青禾读书社','青岚手作社'));
-const filenames={'01':'活动查询','02':'活动详情','03':'报名确认','04':'模拟支付','05':'我的票夹','06':'候补消息','07':'组织认证','08':'活动管理','09':'活动编辑','10':'检票授权','11':'名单统计','12':'取消处置','13':'审核工作台','14':'操作日志','15':'手机验票','05B':'退票确认','05C':'退款进度','13B':'组织认证审核','15B':'重复验票','15C':'断网验票'};
+// 2026-11-13用户确认：固定身份、最早开售锁整版、逾期支付直接失败。
+replaceOn('08','已开售活动的配置已锁定；仍可管理名单、检票授权和符合条件的取消处置。','最早场次开售后整版锁定，未开售场次也不可改；仍可管理名单、授权和符合条件的取消。');
+replaceOn('04','确认未付的超时报名会取消。','达到付款截止后支付直接失败。');
+replaceOn('04','支付结果待核实时将保留名额，','期限内付款的通知可能稍后到达，');
+replaceOn('04','可在票夹查看处理进度。','结果不明时保留名额并继续核实。');
+replaceOn('13','已核对组织证明、时间与容量配置，','v1驳回：缺少上午场场地证明。');
+replaceOn('13','活动内容符合发布要求。','v2已补齐两场证明，等待重审。');
+
+page('04B','支付失败 · 资格已过期','participant','我的票夹','报名 BM202611120128 · 2026-11-12 14:16 · 已确认未付款');
+card(264,202,1136,574);pill(288,226,160,'支付失败',C.red,C.redBg);text(288,288,1088,'付款截止已过，本次支付未成功',30,C.ink,true);
+note(288,349,1088,'没有产生付款、入场凭证或退款记录。原报名已取消，名额与限购额度已释放。','red',60);
+field(288,450,510,'原付款截止','2026-11-12 14:15',{disabled:true});field(822,450,554,'当前报名状态','已取消 · 支付资格失效',{disabled:true});
+text(288,560,1088,'可以回到活动详情重新申请，系统会重新检查时间、限购和余量。',17,C.muted);btn(288,629,260,'返回活动详情');btn(572,629,238,'继续支付不可用','disabled');
+text(288,717,1088,'保留本次失败与取消历史；超时后不会重新激活原报名。',15,C.muted);
+
+const copyPage=(id,base,name)=>{p=structuredClone(pages.find(pg=>pg.id===base));p.id=id;p.name=name;pages.push(p);return p;};
+copyPage('09B','09','票种编辑与容量校验');
+rect(244,186,1176,1054,'#DCE4EE','none',10);card(456,302,760,680);title(484,329,704,'编辑票种 · 下午场');
+text(484,380,704,'场次容量60；其他票种已分配40。',17,C.muted);field(484,431,704,'票种名称','材料票');field(484,535,336,'票价（允许为0）','25.00');field(848,535,340,'分配容量','25',{error:true,hint:'应不超过20，当前合计65 > 容量60'});
+field(484,655,704,'票种说明','含手作材料');note(484,758,704,'容量超限，尚未保存。请将本票种容量改为20或减少其他票种分配。','red',66);btn(484,873,330,'取消修改','secondary');btn(838,873,350,'修正后才能保存','disabled');
+
+copyPage('09C','09','修订活动版本');
+replaceOn('09C','草稿 v1 · 2026-11-13 10:00','修订草稿 v2 · 2026-11-13 10:40');
+replaceOn('09C','举办证明：下午场场地许可.pdf','举办证明：上午场、下午场许可.pdf');replaceOn('09C','上午场证明待补充','两个场次证明已齐');
+replaceOn('09C','提交审核','重新提交审核');
+
+page('08B','活动审核反馈','organizer','活动管理','春日创作工作坊 · 已驳回 v1 · 2026-11-13 10:20');
+card(264,202,1136,240);pill(288,225,130,'审核驳回',C.red,C.redBg);title(288,276,1088,'请补充上午场的场地证明');text(288,329,1088,'审核版本v1：已有下午场许可，尚缺上午场10:00–12:00的许可材料。',18,C.muted);text(288,382,1088,'审核账号 admin_01 · 审核记录 SH-20261113-001 · 当前版本未发布',15,C.muted);
+card(264,466,1136,320);title(288,490,1088,'下一步');text(288,545,1088,'1. 点击“修改活动”，补齐上午场证明。\n2. 保留v1及驳回意见，修订生成v2。\n3. 重新提交，管理员审核v2，通过后才公开。',19,C.ink);btn(288,680,252,'修改活动 → v2');btn(564,680,230,'查看v1审核记录','secondary');
+note(264,818,1136,'驳回后允许修改；如果当前状态仍为待审，应先撤回后修改。','orange',60);
+
+page('08C','活动发布成功','organizer','活动管理','春日创作工作坊 · 已发布 v2 · 2026-11-13 11:05');
+card(264,202,1136,180);pill(288,226,148,'审核通过',C.green,C.greenBg);title(288,278,1088,'当前版本v2已发布，两个场次均已公开');text(288,330,1088,'管理员 admin_01 已核对两场证明、票种容量及报名规则。',17,C.muted);
+card(264,406,1136,260);title(288,429,1088,'场次与开售安排');table(288,487,1088,[['场次',170],['举办时间',300],['报名开始',280],['容量 / 票种',338]],[['上午场','03月20日 10:00–12:00','03月01日 10:00','40 / 1种'],['下午场','03月20日 14:00–17:00','03月08日 10:00','60 / 2种']],62);
+note(264,692,1136,'整版锁定时间：2027-03-01 10:00。即使下午场尚未开售，也不能修改其配置。','orange',60);
+card(264,776,1136,164);text(288,802,1088,'锁定前修改会撤下公开入口并使当前审核失效，需要重新审核。',17,C.muted);btn(288,860,230,'查看公开活动');btn(542,860,252,'修改并重新送审','secondary');
+
+for(const pg of pages){
+  for(const e of pg.els){
+    if(e.lines&&e.y===28&&e.x===1242)e.lines=e.lines.map(s=>s.replaceAll('  ⌄',''));
+    if(pg.h===1260&&[926,949,978].includes(e.y)&&e.x<224)e.y+=220;
+  }
+  if(pg.w===1440)pg.els.push({type:'text',x:28,y:pg.h-24,w:176,h:20,lines:['账号身份固定'],size:12,color:C.navMuted,bold:false,align:'left'});
+}
+const mainPageCount=pages.filter(pg=>/^\d{2}$/.test(pg.id)).length;
+const variantCount=pages.length-mainPageCount;
+const filenames={'01':'活动查询','02':'活动详情','03':'报名确认','04':'模拟支付','05':'我的票夹','06':'候补消息','07':'组织认证','08':'活动管理','09':'活动编辑','10':'检票授权','11':'名单统计','12':'取消处置','13':'审核工作台','14':'操作日志','15':'手机验票','04B':'付款超时失败','05B':'退票确认','05C':'退款进度','08B':'审核驳回反馈','08C':'发布成功反馈','09B':'票种编辑校验','09C':'修订活动版本','13B':'组织认证审核','15B':'重复验票','15C':'断网验票'};
 const filename=pg=>`UI${pg.id}_${filenames[pg.id]}.svg`;
 
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -165,4 +213,6 @@ for(const pg of pages)fs.writeFileSync(path.join(out,filename(pg)),svg(pg),'utf8
 fs.writeFileSync(path.join(out,'UI设计源文件.drawio'),`<?xml version="1.0" encoding="UTF-8"?><mxfile host="app.diagrams.net" type="device" version="29.0.0">${pages.map(mx).join('')}</mxfile>`,'utf8');
 fs.writeFileSync(path.join(here,'ui_manifest.json'),JSON.stringify(pages.map(pg=>({id:'UI'+pg.id,name:pg.name,width:pg.w,height:pg.h,file:filename(pg),elements:pg.els.length})),null,2),'utf8');
 fs.writeFileSync(path.join(here,'UI预览.html'),`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>聚场 UI 设计预览</title><style>*{box-sizing:border-box}body{margin:0;font-family:Microsoft YaHei,sans-serif;background:#e9eef6;color:#172b4d}header{background:#142744;color:white;padding:18px 26px;display:flex;gap:24px;align-items:center;position:sticky;top:0}h1{font-size:20px;margin:0}select,button,a{font:inherit}select{padding:9px 14px;border-radius:6px;max-width:300px}small{color:#b9c9e2}main{padding:22px;text-align:center}img{max-width:100%;height:auto;box-shadow:0 4px 32px #172b4d18;background:white}a{color:#b9c9e2;margin-left:auto}button{padding:8px 12px;cursor:pointer}#caption{margin:0 0 16px;color:#62738c;font-size:14px}</style><header><h1>聚场 UI 设计预览</h1><select id="pages">${pages.map(pg=>`<option value="${pg.id}">UI${pg.id} ${pg.name}</option>`).join('')}</select><button id="prev">上一页</button><button id="next">下一页</button><small>15 个主页面 + 5 个状态变体 · 虚构数据</small><a href="../实验2_241220152_严书珩/UI界面/UI设计源文件.drawio">下载可编辑源文件</a></header><main><p id="caption"></p><img id="screen" alt="UI设计稿"></main><script>const items=${JSON.stringify(pages.map(pg=>({id:pg.id,name:pg.name,w:pg.w,h:pg.h,file:filename(pg)})))};const select=document.querySelector('#pages'),img=document.querySelector('#screen');function show(){const item=items.find(i=>i.id===select.value);img.src='../实验2_241220152_严书珩/UI界面/'+item.file;img.style.width=item.w+'px';document.querySelector('#caption').textContent='UI'+item.id+' · '+item.name+' · '+item.w+' × '+item.h;document.title=item.name+' | 聚场 UI 设计预览';}select.onchange=show;document.querySelector('#prev').onclick=()=>{select.selectedIndex=Math.max(0,select.selectedIndex-1);show()};document.querySelector('#next').onclick=()=>{select.selectedIndex=Math.min(items.length-1,select.selectedIndex+1);show()};show();</script></html>`,'utf8');
-console.log(JSON.stringify({pages:pages.length,svg:out,drawio:path.join(out,'UI设计源文件.drawio'),elements:pages.reduce((a,b)=>a+b.els.length,0)}));
+const previewPath=path.join(here,'UI预览.html');
+fs.writeFileSync(previewPath,fs.readFileSync(previewPath,'utf8').replace('15 个主页面 + 5 个状态变体',`${mainPageCount} 个主页面 + ${variantCount} 个状态变体`),'utf8');
+console.log(JSON.stringify({pages:pages.length,main:mainPageCount,variants:variantCount,svg:out,drawio:path.join(out,'UI设计源文件.drawio'),elements:pages.reduce((a,b)=>a+b.els.length,0)}));

@@ -21,7 +21,7 @@ skinparam note {
 }
 hide empty members
 
-class "参与者账号" as Participant <<引用类图一>>
+class "普通参与者账号" as ParticipantAccount <<引用类图一>>
 class "场次" as EventSession <<引用类图一>>
 class "票种" as TicketType <<引用类图一>>
 
@@ -53,14 +53,22 @@ class "候补项" as WaitlistEntry {
   + withdraw()
   + isEligible(now, limit): Boolean
 }
-class "支付交易与通知记录" as PaymentRecord {
+class "支付交易" as PaymentRecord {
   - paymentRecordId: UUID
   - transactionId: String {unique}
-  - notificationIds: Set<String>
   - amount: Decimal
   - status: PaymentStatus
   - paidAt: Instant [0..1]
+  - failureReason: String [0..1]
+  + confirmBeforeDeadline(now): Boolean
   + reconcile(result)
+}
+class "支付通知记录" as PaymentNotification {
+  - notificationRecordId: UUID {unique}
+  - sourceNotificationId: String
+  - receivedAt: Instant
+  - reportedPaidAt: Instant [0..1]
+  - reportedStatus / handlingResult: String
 }
 class "退款尝试" as RefundRecord {
   - refundRecordId: UUID
@@ -99,13 +107,13 @@ class "操作日志" as OperationLog {
   - result / reason: String
 }
 
-Participant "1" -- "0..*" Registration
+ParticipantAccount "1" -- "0..*" Registration
 EventSession "1" -- "0..*" Registration
 TicketType "1" -- "0..*" Registration
 Registration "1" -- "0..1" Credential
 Registration "1" -- "0..*" PaymentRecord
 Registration "1" -- "0..*" RefundRecord
-Participant "1" -- "0..*" WaitlistEntry
+ParticipantAccount "1" -- "0..*" WaitlistEntry
 EventSession "1" -- "0..*" WaitlistEntry
 TicketType "1" -- "0..*" WaitlistEntry
 WaitlistEntry "0..1" -- "0..1" Registration : 递补后才关联
@@ -115,6 +123,7 @@ SeatFreeze "0..*" -- "1" CapacityLedger
 RequestRecord "1" -- "0..1" Registration : 报名请求结果
 Registration ..> OperationLog : 状态变化记日志
 PaymentRecord "1" -- "0..*" RefundRecord : 退款尝试
+PaymentRecord "1" *-- "0..*" PaymentNotification : 保留每次通知
 
 note bottom of Registration
   每条明细 = 一个名额；票种必须属于所关联场次。
@@ -140,7 +149,7 @@ end note
 note bottom of CapacityLedger
   容量 = 剩余 + 预占 + 已报名占用 + 冻结。
   待支付/待核实 → 预占；已报名/签到/过期 → 占用；
-  仍持有名额的退款中、成功退回后 2 分钟 → 冻结。
+  正常退票的退款中、成功退回后 2 分钟 → 冻结。
   冻结记录到期后按候补优先分配；不得重复增加余量。
   取消对象保留账目且禁止销售。REQ-008、REQ-013
 end note
@@ -150,9 +159,11 @@ note bottom of RequestRecord
   占额、限购、明细、凭证、状态与日志在事务内一致更新。
   交易入账按交易号去重；同笔付款只成功退款一次。
   每条明细最多一笔成功付款用于有效出票。
-  已释放名额后的迟到付款只补偿，不再重复释放名额。
+  到达付款截止即拒绝新支付，不扣款、不出票、不建迟付退款。
+  明确未付的超时明细释放名额和限购，但保留失败历史。
+  期限内已成功付款的通知可晚到，按原 paidAt 核实。
   REQ-006、REQ-007、REQ-017
 end note
 
-footer 设计基线：我的前置lab1/requirement.md · 实名证件用于校验，界面/CSV/日志不泄露完整证件号
+footer 基线：Lab1需求 + 2026-11-13用户确认 · 逾期支付直接失败；通知到达时间不等于付款时间
 @enduml

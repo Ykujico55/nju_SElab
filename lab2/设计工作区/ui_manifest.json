@@ -5,7 +5,7 @@
     "width": 1440,
     "height": 1040,
     "file": "UI01_活动查询.svg",
-    "elements": 86
+    "elements": 87
   },
   {
     "id": "UI02",
@@ -13,7 +13,7 @@
     "width": 1440,
     "height": 1040,
     "file": "UI02_活动详情.svg",
-    "elements": 70
+    "elements": 71
   },
   {
     "id": "UI03",
@@ -21,7 +21,7 @@
     "width": 1440,
     "height": 1040,
     "file": "UI03_报名确认.svg",
-    "elements": 61
+    "elements": 62
   },
   {
     "id": "UI04",
@@ -29,7 +29,7 @@
     "width": 1440,
     "height": 1040,
     "file": "UI04_模拟支付.svg",
-    "elements": 55
+    "elements": 56
   },
   {
     "id": "UI05",
@@ -37,7 +37,7 @@
     "width": 1440,
     "height": 1040,
     "file": "UI05_我的票夹.svg",
-    "elements": 281
+    "elements": 282
   },
   {
     "id": "UI06",
@@ -45,7 +45,7 @@
     "width": 1440,
     "height": 1040,
     "file": "UI06_候补消息.svg",
-    "elements": 63
+    "elements": 64
   },
   {
     "id": "UI07",
@@ -53,7 +53,7 @@
     "width": 1440,
     "height": 1040,
     "file": "UI07_组织认证.svg",
-    "elements": 62
+    "elements": 63
   },
   {
     "id": "UI08",
@@ -61,15 +61,15 @@
     "width": 1440,
     "height": 1040,
     "file": "UI08_活动管理.svg",
-    "elements": 87
+    "elements": 88
   },
   {
     "id": "UI09",
     "name": "编辑活动",
     "width": 1440,
-    "height": 1040,
+    "height": 1260,
     "file": "UI09_活动编辑.svg",
-    "elements": 87
+    "elements": 117
   },
   {
     "id": "UI10",
@@ -77,7 +77,7 @@
     "width": 1440,
     "height": 1040,
     "file": "UI10_检票授权.svg",
-    "elements": 63
+    "elements": 64
   },
   {
     "id": "UI11",
@@ -85,7 +85,7 @@
     "width": 1440,
     "height": 1040,
     "file": "UI11_名单统计.svg",
-    "elements": 98
+    "elements": 99
   },
   {
     "id": "UI12",
@@ -93,7 +93,7 @@
     "width": 1440,
     "height": 1040,
     "file": "UI12_取消处置.svg",
-    "elements": 95
+    "elements": 96
   },
   {
     "id": "UI13",
@@ -101,7 +101,7 @@
     "width": 1440,
     "height": 1040,
     "file": "UI13_审核工作台.svg",
-    "elements": 78
+    "elements": 79
   },
   {
     "id": "UI14",
@@ -109,7 +109,7 @@
     "width": 1440,
     "height": 1040,
     "file": "UI14_操作日志.svg",
-    "elements": 87
+    "elements": 88
   },
   {
     "id": "UI15",
@@ -125,7 +125,7 @@
     "width": 1440,
     "height": 1040,
     "file": "UI05B_退票确认.svg",
-    "elements": 38
+    "elements": 39
   },
   {
     "id": "UI05C",
@@ -133,7 +133,7 @@
     "width": 1440,
     "height": 1040,
     "file": "UI05C_退款进度.svg",
-    "elements": 40
+    "elements": 41
   },
   {
     "id": "UI13B",
@@ -141,7 +141,7 @@
     "width": 1440,
     "height": 1040,
     "file": "UI13B_组织认证审核.svg",
-    "elements": 64
+    "elements": 65
   },
   {
     "id": "UI15B",
@@ -158,5 +158,45 @@
     "height": 932,
     "file": "UI15C_断网验票.svg",
     "elements": 233
+  },
+  {
+    "id": "UI04B",
+    "name": "支付失败 · 资格已过期",
+    "width": 1440,
+    "height": 1040,
+    "file": "UI04B_付款超时失败.svg",
+    "elements": 44
+  },
+  {
+    "id": "UI09B",
+    "name": "票种编辑与容量校验",
+    "width": 1440,
+    "height": 1260,
+    "file": "UI09B_票种编辑校验.svg",
+    "elements": 140
+  },
+  {
+    "id": "UI09C",
+    "name": "修订活动版本",
+    "width": 1440,
+    "height": 1260,
+    "file": "UI09C_修订活动版本.svg",
+    "elements": 117
+  },
+  {
+    "id": "UI08B",
+    "name": "活动审核反馈",
+    "width": 1440,
+    "height": 1040,
+    "file": "UI08B_审核驳回反馈.svg",
+    "elements": 47
+  },
+  {
+    "id": "UI08C",
+    "name": "活动发布成功",
+    "width": 1440,
+    "height": 1040,
+    "file": "UI08C_发布成功反馈.svg",
+    "elements": 62
   }
 ]

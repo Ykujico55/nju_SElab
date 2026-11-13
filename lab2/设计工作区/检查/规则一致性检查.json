@@ -1,0 +1,25 @@
+{
+  "scope": "设计图源、UI文案和流程映射静态核对",
+  "checks": [
+    {
+      "name": "账号四身份互斥且固定",
+      "result": "passed"
+    },
+    {
+      "name": "参与者引用与支付通知记录一致",
+      "result": "passed"
+    },
+    {
+      "name": "逾期支付失败且不从已取消恢复为退款中",
+      "result": "passed"
+    },
+    {
+      "name": "最早开售整版锁定及版本审核链完整",
+      "result": "passed"
+    },
+    {
+      "name": "双场次编辑与驳回重提发布反馈均已绘制",
+      "result": "passed"
+    }
+  ]
+}

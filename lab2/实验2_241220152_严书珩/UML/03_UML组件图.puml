@@ -40,7 +40,7 @@ rectangle "单体应用后端（模块化设计）" {
   rectangle "业务模块：通过统一服务接口受理请求" as Business {
     [组织认证与活动配置\n版本审核 / 发布 / 分层取消] as Activity
     [报名与名额管理\n限购 / 幂等 / 状态机 / 容量账] as Registration
-    [模拟支付与退款\n交易去重 / 核实 / 补偿] as Payment
+    [模拟支付与退款\n截止校验 / 交易去重 / 核实] as Payment
     [候补与站内消息\n队列 / 递补 / 通知] as Waitlist
     [凭证与核销\n签发 / 活动授权 / 一次核销] as Checkin
     rectangle "查询与审计接口" {
@@ -53,7 +53,7 @@ rectangle "单体应用后端（模块化设计）" {
   [统一事务与持久化接口\nRepository / UnitOfWork] as Persistence
 }
 database "关系数据库\n业务记录 / 约束 / 日志 / 任务进度" as DB
-component "本地模拟支付接口\n成功 / 失败 / 未知 / 退款" as Simulator
+component "本地模拟支付接口\n成功 / 失败 / 未知 / 正常退款" as Simulator
 
 UserUI --> API
 OrganizerUI --> API
@@ -74,7 +74,8 @@ Reporting -[hidden]right-> Audit
 note right of API
   每个业务接口在服务端检查权限。
   公共查询可匿名；参与者只操作本人。
-  工作账号不购票；组织者隔离本组织数据。
+  账号固定一种身份；工作账号不购票、不候补。
+  组织者隔离本组织数据，最早开售后锁定整版。
   检票员仅按活动授权验票，不能导出或查日志。
   REQ-001、REQ-016
 end note
@@ -94,6 +95,7 @@ note bottom of Jobs
   场次结束缺席与活动结束授权失效。
   依赖恢复后 60 秒内对齐支付、凭证、状态和库存；
   退款依赖恢复前不假报成功。REQ-017
+  逾期新支付直接失败；期限内成功的晚到通知仍核实。
   REQ-018 的压测环境与阈值仍待确认，图中不声称达标。
 end note
 
@@ -103,5 +105,5 @@ legend bottom left
   业务模块统一通过持久化接口访问数据库，省略逐模块连线。
   不接真实支付、余额托管、闸机、离线验票、动态码或外部实名服务。
 endlegend
-footer 设计基线：我的前置lab1/requirement.md · REQ-001～REQ-018
+footer 基线：Lab1需求 + 2026-11-13用户确认 · REQ-001～REQ-018
 @enduml

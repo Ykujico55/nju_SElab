@@ -78,5 +78,25 @@
   {
     "file": "UI15C_断网验票.svg",
     "issues": []
+  },
+  {
+    "file": "UI04B_付款超时失败.svg",
+    "issues": []
+  },
+  {
+    "file": "UI09B_票种编辑校验.svg",
+    "issues": []
+  },
+  {
+    "file": "UI09C_修订活动版本.svg",
+    "issues": []
+  },
+  {
+    "file": "UI08B_审核驳回反馈.svg",
+    "issues": []
+  },
+  {
+    "file": "UI08C_发布成功反馈.svg",
+    "issues": []
   }
 ]

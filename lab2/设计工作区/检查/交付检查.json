@@ -1,13 +1,13 @@
 {
   "uml_types": 5,
-  "uml_images": 8,
+  "uml_images": 9,
   "ui_main_pages": 15,
-  "ui_variants": 5,
-  "native_drawio_pages": 20,
-  "editable_cells": 2114,
-  "png_files_verified": 28,
+  "ui_variants": 10,
+  "native_drawio_pages": 25,
+  "editable_cells": 2570,
+  "png_files_verified": 34,
   "svg_text_overflow_issues": 0,
-  "native_drawio_exports_successful": 20,
+  "native_drawio_exports_successful": 25,
   "requirements_mapped": 18,
   "implementation_runtime_tested": false,
   "performance_tested": false,
@@ -19,10 +19,10 @@
       "image": "实验2_241220152_严书珩/UML/01_UML类图_活动与权限.png",
       "source": "实验2_241220152_严书珩/UML/01_UML类图_活动与权限.puml",
       "size": [
-        1884,
-        2182
+        2746,
+        2406
       ],
-      "sha256": "febd17ad1fc1a0e892e8b314b9bcb7d45fc9ed58d4e75027372a5243f3afe227"
+      "sha256": "7b0a04537ff17c906d3bcdbceb351b5f879b7a5f71e2e251584673834e9be48f"
     },
     {
       "name": "02_UML类图_报名与名额",
@@ -30,10 +30,10 @@
       "image": "实验2_241220152_严书珩/UML/02_UML类图_报名与名额.png",
       "source": "实验2_241220152_严书珩/UML/02_UML类图_报名与名额.puml",
       "size": [
-        2475,
-        1898
+        2703,
+        1924
       ],
-      "sha256": "7a74e34e2a5c51dc165b068e6e3166c2beefdfb2237b83385e2a2056e113fb1b"
+      "sha256": "7cc72792c78a046d6d1596d5c8fef6f2aba43c7ed16c15da67335ebd2ad2ff72"
     },
     {
       "name": "03_UML组件图",
@@ -42,9 +42,9 @@
       "source": "实验2_241220152_严书珩/UML/03_UML组件图.puml",
       "size": [
         2365,
-        1736
+        1763
       ],
-      "sha256": "31b5c324e73ef60ceb068103e34dbe9db33015a8fb6a4cda75045afc002363dd"
+      "sha256": "ee46d5594bb394a9a116fbecc2510c74391837ad9d6615c5b67aaaa9ff43dd84"
     },
     {
       "name": "04_UML状态图_报名生命周期",
@@ -52,10 +52,10 @@
       "image": "实验2_241220152_严书珩/UML/04_UML状态图_报名生命周期.png",
       "source": "实验2_241220152_严书珩/UML/04_UML状态图_报名生命周期.puml",
       "size": [
-        2311,
-        1864
+        2158,
+        1726
       ],
-      "sha256": "908a5b7d37dd2d8b07374a57b16c70ccd35ad00e9b650672cd48024f3cec0c4c"
+      "sha256": "316e87c4f10a1e98cdefc999a930eb9dc44b7ff3a4112552c0ce8182d82b064f"
     },
     {
       "name": "05a_UML活动图_取消与退款",
@@ -64,9 +64,9 @@
       "source": "实验2_241220152_严书珩/UML/05a_UML活动图_取消与退款.puml",
       "size": [
         1208,
-        2552
+        2581
       ],
-      "sha256": "561f9b7e6856f758040fbb268903c286832c053e067de04c548653bb3c5ea854"
+      "sha256": "9ebdb9bf30a3b11291925e8bf66900eef16295f9e8ac59bb8d6fdaa51afc60bc"
     },
     {
       "name": "05b_UML活动图_候补递补",
@@ -74,10 +74,10 @@
       "image": "实验2_241220152_严书珩/UML/05b_UML活动图_候补递补.png",
       "source": "实验2_241220152_严书珩/UML/05b_UML活动图_候补递补.puml",
       "size": [
-        1682,
-        2174
+        1723,
+        2203
       ],
-      "sha256": "e7c5cca1d93dd923bae1cdddcd9516a01ae1e0bf5731849bac08e701ea2c0808"
+      "sha256": "8662567173c4a27cdda796e831a5356c79a736d4cb2df9d98413080e05dd2b88"
     },
     {
       "name": "06_UML时序图_报名与支付",
@@ -85,10 +85,10 @@
       "image": "实验2_241220152_严书珩/UML/06_UML时序图_报名与支付.png",
       "source": "实验2_241220152_严书珩/UML/06_UML时序图_报名与支付.puml",
       "size": [
-        1906,
-        3089
+        1945,
+        3514
       ],
-      "sha256": "873b2c3b80fd4886c254c08aab54715d270ae65081eaa3477bab023557fc5de6"
+      "sha256": "0690dc6eafe83e11818b79b6bc5b8d492b8bc98da3ee7718515a0e8099e84c0c"
     },
     {
       "name": "07_UML时序图_联网验票",
@@ -97,9 +97,20 @@
       "source": "实验2_241220152_严书珩/UML/07_UML时序图_联网验票.puml",
       "size": [
         2174,
-        2029
+        2056
       ],
-      "sha256": "bf6b33bb6586b1760078fe3064fc6d38e0317914bad7cafc75ba10f772e764bc"
+      "sha256": "d912e03b3bb061ad4cbc7b52137529dca39512fbd0fd3437042a188bff9a6a18"
+    },
+    {
+      "name": "09_UML状态图_活动版本",
+      "kind": "UML",
+      "image": "实验2_241220152_严书珩/UML/09_UML状态图_活动版本.png",
+      "source": "实验2_241220152_严书珩/UML/09_UML状态图_活动版本.puml",
+      "size": [
+        1090,
+        1335
+      ],
+      "sha256": "8a4d152671596a73c5044cbf2557f93e5ad0cf369cbdf83599a5868cd598ffaf"
     },
     {
       "name": "UI01_活动查询",
@@ -110,7 +121,7 @@
         2162,
         1562
       ],
-      "sha256": "57295a3fa3c71bd370ffd421a68ce8b8d771ab483ef6414e8cd5e54a8198c312"
+      "sha256": "871440f7767229ff0e0714239f2ab858243a63d1e0b183ac4008173471654113"
     },
     {
       "name": "UI02_活动详情",
@@ -121,7 +132,7 @@
         2162,
         1562
       ],
-      "sha256": "d9827389027546c3292cfd941e74aa57f7e12b3409652d2c21cad89111cc5d05"
+      "sha256": "ce47178a97d820decdfd4883ecb2f5cc141e1a5d0b02e2dd1e9dc77a56b5b00f"
     },
     {
       "name": "UI03_报名确认",
@@ -132,7 +143,7 @@
         2162,
         1562
       ],
-      "sha256": "aa5da5d61907b99d92633f96db4a72b738c587781e3759cd96ff9c07bedff770"
+      "sha256": "b997b76f69bb16f0351f9a672408a1ef0519c026babd71af6fcc85d48f3a4089"
     },
     {
       "name": "UI04_模拟支付",
@@ -143,7 +154,7 @@
         2162,
         1562
       ],
-      "sha256": "e53417872962c36e0f19960cac15e2c6c655b8cf242cccfc244cf5385651c53d"
+      "sha256": "5133bff914f57052623110b62a0d57c6f7c2c7595f8a30d93955f3e1d431b465"
     },
     {
       "name": "UI05_我的票夹",
@@ -154,7 +165,7 @@
         2162,
         1562
       ],
-      "sha256": "85c968b88edd6440097e973b15f663d883236c9b8a88b55bb53b9c61be86f8dc"
+      "sha256": "acd05e40221c66db04f0339b029546d01455cfa81cc76eba04ea71451be52a94"
     },
     {
       "name": "UI06_候补消息",
@@ -165,7 +176,7 @@
         2162,
         1562
       ],
-      "sha256": "354361374d6611a588254f5d27eb5f588d656f33f32c4d2b8bb037858a53d5bf"
+      "sha256": "fa3826fcf7a571ef43345b1a5d7dc2ca62ed0bab69a6b9faa2894c10007392e8"
     },
     {
       "name": "UI07_组织认证",
@@ -176,7 +187,7 @@
         2162,
         1562
       ],
-      "sha256": "32a95e4f6c755b98dd60b2f654d958580597d53b7011ed69101077b08b56b5a6"
+      "sha256": "83c0fae299a4891bde7e90430e3444948cbd0670e92775884d546cead05cfde4"
     },
     {
       "name": "UI08_活动管理",
@@ -187,7 +198,7 @@
         2162,
         1562
       ],
-      "sha256": "c72a87b6ad73a8434e09a0011786354d070c3c10918fc4d13db954e0fad54244"
+      "sha256": "0fb0c1e8baf01c0c1fd0d8dade07851a18f9de0240e887ff0abea310930dfa32"
     },
     {
       "name": "UI09_活动编辑",
@@ -196,9 +207,9 @@
       "source": "实验2_241220152_严书珩/UI界面/UI09_活动编辑.svg",
       "size": [
         2162,
-        1562
+        1892
       ],
-      "sha256": "b9d61ef21e26b40825f2e2314b57a179bd902c53e7dc07887de4d1563d0a35b2"
+      "sha256": "4609ff427ab667e2e092944b0ffdb3b3fa65707c28f72740ef6c7f8ecab41bd9"
     },
     {
       "name": "UI10_检票授权",
@@ -209,7 +220,7 @@
         2162,
         1562
       ],
-      "sha256": "48957f3daf759eaff061febb7061b05a9fe4504d9bfe12a07d01a3699a305688"
+      "sha256": "6619fda7569689455e6f26633a32d4aa5cc0992579c42c341acb9b258dd5d425"
     },
     {
       "name": "UI11_名单统计",
@@ -220,7 +231,7 @@
         2162,
         1562
       ],
-      "sha256": "92df056f6b5e073724fa561c7144fc5bc7e87615d5ad60e97fe335fdfc820b9a"
+      "sha256": "972872249f8f018780e00b3f080207b9897ea8d2ba29492a588ec8ecefbf32c7"
     },
     {
       "name": "UI12_取消处置",
@@ -231,7 +242,7 @@
         2162,
         1562
       ],
-      "sha256": "4b6b2c1a86683e39a31f40bc40c655d28369b27934a03d12957c6fb6f7f10e97"
+      "sha256": "ac804fd9cd718255c65ef3c6474439cc27949758a87ebf3f40f8fd257f94a6f9"
     },
     {
       "name": "UI13_审核工作台",
@@ -242,7 +253,7 @@
         2162,
         1562
       ],
-      "sha256": "cc49823246163f6f955a9eecc703cd9b421fe4d0fff773593be2982f5d91cb9e"
+      "sha256": "50de2e72cf801524baf58f7a0a76846c7bf84b220e2a8bf46432097dc2d032a6"
     },
     {
       "name": "UI14_操作日志",
@@ -253,7 +264,7 @@
         2162,
         1562
       ],
-      "sha256": "f48fb43598953abf2c0a8a1d2887f9641f7044950d2085fedf0f8cbe8b7d74b1"
+      "sha256": "6e052af670eec4824a81e70bf179a952688184f647c23068afaa4784694f088a"
     },
     {
       "name": "UI15_手机验票",
@@ -275,7 +286,7 @@
         2162,
         1562
       ],
-      "sha256": "db176e746c2c00e26e8e510cd919f1507a8326c361e4471536cb6b764660ad0f"
+      "sha256": "075a088afefd06cce59c50d3c3386627af7244f5d9b4dd53a1b302a6cf6d2f48"
     },
     {
       "name": "UI05C_退款进度",
@@ -286,7 +297,7 @@
         2162,
         1562
       ],
-      "sha256": "4c81ff4041d6170aba3c51dfea5f3257b68684098c92b64f60084b4d9f2fc2fc"
+      "sha256": "2c82e0709d38b421df2af97520f1457b8db8c553e60b951218d27797d5c5df94"
     },
     {
       "name": "UI13B_组织认证审核",
@@ -297,7 +308,7 @@
         2162,
         1562
       ],
-      "sha256": "9a982f42642a57e64346988b934dc0ac185fff7caabdedf9438ba91a82aa5352"
+      "sha256": "a1eaab711bfd76dfc468c5e34d156cb10c561ac0b4182a8212992ede16c3151d"
     },
     {
       "name": "UI15B_重复验票",
@@ -320,6 +331,61 @@
         1400
       ],
       "sha256": "08586783ffdeaca16f238015241081b290acebee5e8d8278a16aaa149ee0689b"
+    },
+    {
+      "name": "UI04B_付款超时失败",
+      "kind": "UI",
+      "image": "实验2_241220152_严书珩/UI界面/UI04B_付款超时失败.png",
+      "source": "实验2_241220152_严书珩/UI界面/UI04B_付款超时失败.svg",
+      "size": [
+        2162,
+        1562
+      ],
+      "sha256": "dd1dfa75706301ecd3f8717493a9d88be50ad5de7d7740ae33ed87bd04a08701"
+    },
+    {
+      "name": "UI09B_票种编辑校验",
+      "kind": "UI",
+      "image": "实验2_241220152_严书珩/UI界面/UI09B_票种编辑校验.png",
+      "source": "实验2_241220152_严书珩/UI界面/UI09B_票种编辑校验.svg",
+      "size": [
+        2162,
+        1892
+      ],
+      "sha256": "0c7b1e19b33f13faf799e9908659a4aca09176c1c01dac8ddf59153bbd1db467"
+    },
+    {
+      "name": "UI09C_修订活动版本",
+      "kind": "UI",
+      "image": "实验2_241220152_严书珩/UI界面/UI09C_修订活动版本.png",
+      "source": "实验2_241220152_严书珩/UI界面/UI09C_修订活动版本.svg",
+      "size": [
+        2162,
+        1892
+      ],
+      "sha256": "ed306cf6fc4b13950cddd6d50871250c3214fb9295146e77952b045bdbc7155e"
+    },
+    {
+      "name": "UI08B_审核驳回反馈",
+      "kind": "UI",
+      "image": "实验2_241220152_严书珩/UI界面/UI08B_审核驳回反馈.png",
+      "source": "实验2_241220152_严书珩/UI界面/UI08B_审核驳回反馈.svg",
+      "size": [
+        2162,
+        1562
+      ],
+      "sha256": "3961baf939cd8a1a5d962f967ad3653fc1820c09f916139a9d1313f73e11086a"
+    },
+    {
+      "name": "UI08C_发布成功反馈",
+      "kind": "UI",
+      "image": "实验2_241220152_严书珩/UI界面/UI08C_发布成功反馈.png",
+      "source": "实验2_241220152_严书珩/UI界面/UI08C_发布成功反馈.svg",
+      "size": [
+        2162,
+        1562
+      ],
+      "sha256": "76ea83daa48cee47c6e95c57c9c339891b16b0dc0fca65999abec29da6c833cf"
     }
   ]
 }

@@ -4,98 +4,98 @@
     "page": 1,
     "file": "UI01_活动查询.png",
     "exitCode": 0,
-    "bytes": 415794
+    "bytes": 420680
   },
   {
     "id": "UI02",
     "page": 2,
     "file": "UI02_活动详情.png",
     "exitCode": 0,
-    "bytes": 476262
+    "bytes": 481107
   },
   {
     "id": "UI03",
     "page": 3,
     "file": "UI03_报名确认.png",
     "exitCode": 0,
-    "bytes": 408874
+    "bytes": 413735
   },
   {
     "id": "UI04",
     "page": 4,
     "file": "UI04_模拟支付.png",
     "exitCode": 0,
-    "bytes": 430981
+    "bytes": 441960
   },
   {
     "id": "UI05",
     "page": 5,
     "file": "UI05_我的票夹.png",
     "exitCode": 0,
-    "bytes": 482263
+    "bytes": 487202
   },
   {
     "id": "UI06",
     "page": 6,
     "file": "UI06_候补消息.png",
     "exitCode": 0,
-    "bytes": 457934
+    "bytes": 462831
   },
   {
     "id": "UI07",
     "page": 7,
     "file": "UI07_组织认证.png",
     "exitCode": 0,
-    "bytes": 423871
+    "bytes": 428871
   },
   {
     "id": "UI08",
     "page": 8,
     "file": "UI08_活动管理.png",
     "exitCode": 0,
-    "bytes": 447365
+    "bytes": 458348
   },
   {
     "id": "UI09",
     "page": 9,
     "file": "UI09_活动编辑.png",
     "exitCode": 0,
-    "bytes": 391544
+    "bytes": 513708
   },
   {
     "id": "UI10",
     "page": 10,
     "file": "UI10_检票授权.png",
     "exitCode": 0,
-    "bytes": 404056
+    "bytes": 409048
   },
   {
     "id": "UI11",
     "page": 11,
     "file": "UI11_名单统计.png",
     "exitCode": 0,
-    "bytes": 457918
+    "bytes": 462873
   },
   {
     "id": "UI12",
     "page": 12,
     "file": "UI12_取消处置.png",
     "exitCode": 0,
-    "bytes": 495196
+    "bytes": 500443
   },
   {
     "id": "UI13",
     "page": 13,
     "file": "UI13_审核工作台.png",
     "exitCode": 0,
-    "bytes": 470017
+    "bytes": 468340
   },
   {
     "id": "UI14",
     "page": 14,
     "file": "UI14_操作日志.png",
     "exitCode": 0,
-    "bytes": 448132
+    "bytes": 453080
   },
   {
     "id": "UI15",
@@ -109,21 +109,21 @@
     "page": 16,
     "file": "UI05B_退票确认.png",
     "exitCode": 0,
-    "bytes": 307411
+    "bytes": 312405
   },
   {
     "id": "UI05C",
     "page": 17,
     "file": "UI05C_退款进度.png",
     "exitCode": 0,
-    "bytes": 317575
+    "bytes": 322789
   },
   {
     "id": "UI13B",
     "page": 18,
     "file": "UI13B_组织认证审核.png",
     "exitCode": 0,
-    "bytes": 425176
+    "bytes": 430023
   },
   {
     "id": "UI15B",
@@ -138,5 +138,40 @@
     "file": "UI15C_断网验票.png",
     "exitCode": 0,
     "bytes": 224006
+  },
+  {
+    "id": "UI04B",
+    "page": 21,
+    "file": "UI04B_付款超时失败.png",
+    "exitCode": 0,
+    "bytes": 347878
+  },
+  {
+    "id": "UI09B",
+    "page": 22,
+    "file": "UI09B_票种编辑校验.png",
+    "exitCode": 0,
+    "bytes": 319439
+  },
+  {
+    "id": "UI09C",
+    "page": 23,
+    "file": "UI09C_修订活动版本.png",
+    "exitCode": 0,
+    "bytes": 518437
+  },
+  {
+    "id": "UI08B",
+    "page": 24,
+    "file": "UI08B_审核驳回反馈.png",
+    "exitCode": 0,
+    "bytes": 368922
+  },
+  {
+    "id": "UI08C",
+    "page": 25,
+    "file": "UI08C_发布成功反馈.png",
+    "exitCode": 0,
+    "bytes": 388703
   }
 ]
