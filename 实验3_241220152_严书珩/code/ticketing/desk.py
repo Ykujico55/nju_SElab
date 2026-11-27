@@ -24,7 +24,7 @@ def password_hash(password, salt):
 
 
 class Desk:
-    """一个命令行会话，拥有一个数据库连接和一个当前登录账号。"""
+    """一个交互会话，拥有一个数据库连接和一个当前登录账号。"""
 
     def __init__(self, path, clock=time.time):
         self.db = sqlite3.connect(path)

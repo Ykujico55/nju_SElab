@@ -11,7 +11,7 @@ def counts(path):
     source = path.read_text(encoding="utf-8")
     lines = source.splitlines()
     docs = set()
-    if path.suffix == ".py":
+    if path.suffix in (".py", ".pyw"):
         for node in ast.walk(ast.parse(source)):
             if not isinstance(
                 node, (ast.Module, ast.ClassDef, ast.FunctionDef)
@@ -34,14 +34,21 @@ def main():
     """只扫描发布的应用目录，测试、说明和构建脚本不计入。"""
     totals = {
         "交互程序 Python": [0, 0],
+        "桌面图形界面 Python": [0, 0],
         "样例与演示 Python": [0, 0],
         "SQLite 建表与视图": [0, 0],
     }
-    for path in sorted(PACKAGE.iterdir()):
+    for path in [*PACKAGE.rglob("*"), PACKAGE.parent / "启动图形界面.pyw"]:
         if path.suffix == ".sql":
             group = "SQLite 建表与视图"
         elif path.name in ("demo.py", "example.py"):
             group = "样例与演示 Python"
+        elif (
+            path.suffix == ".pyw"
+            or path.parent.name == "gui"
+            and path.suffix == ".py"
+        ):
+            group = "桌面图形界面 Python"
         elif path.suffix == ".py":
             group = "交互程序 Python"
         else:

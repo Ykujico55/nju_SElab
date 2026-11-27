@@ -1,24 +1,25 @@
 # 活动票务与报名系统
 
-软件工程实验三。使用 Python 3.10 及以上版本，业务程序仅依赖标准库和随 Python 提供的 SQLite。以下命令均在本文件所在目录执行。
+软件工程实验三。使用 Python 3.10 及以上版本。桌面窗口使用 Tkinter，数据保存在本地 SQLite 文件中。以下命令均在本文件所在目录执行。
 
 ## 运行
 
+在安装了 Python 和 Tk 的 Windows 电脑上，双击本目录的 [启动图形界面.pyw](启动图形界面.pyw) 即可打开“聚场”。也可以从终端启动。
+
 ```sh
-python -m ticketing demo
-python -m ticketing
+python -m ticketing gui
 ```
 
-第一条命令在独立内存库中演示双场次发布、报名、付款、退票、候补递补和验票。演示时钟会直接推进到开售、解冻和入场时刻，可在一次运行中看到全部结果。
+首次打开会创建 `tickets.sqlite3`，其中有七个演示账号和一个可立即报名的双场次工作坊。左下角可以登录或退出。窗口与原命令行共用这份数据。启动命令加上 `--db 练习.sqlite3` 可使用独立的练习库。
 
-第二条命令启动中文交互菜单。首次启动会在当前目录创建 `tickets.sqlite3`，并准备一个可立即报名的工作坊。下次启动会打开原数据库。也可以使用 `python -m ticketing --db 练习.sqlite3` 单独保存一份练习数据。
+运行 `python -m ticketing` 打开原中文交互菜单。运行 `python -m ticketing demo` 会在独立内存库中自动演示发布、付款、退票、递补和验票，演示时钟会推进到对应时刻。
 
-## 试一笔报名
+## 在窗口中试一笔报名
 
-1. 在公开入口选择“查看场次与票种”，输入活动编号 `1`。首次启动的示例中，票种 `1` 是上午免费体验票，票种 `2` 是下午 30 元普通票。
-2. 选择“登录账号”，使用 `lin` 和本地演示口令 `ticket-demo`。在“报名”中输入活动 `1`、票种 `2`，请求编号可留空。记下返回的报名编号和付款截止时间。
-3. 选择“模拟付款”，输入报名编号并确认。在“我的票夹”中可以看到入场凭证。退票后可在“报名详情与资金记录”查看原付款和等额退款。
-4. 在公开入口登录 `xinghe_org`，选择“容量、签到与缺席统计”或“导出脱敏名单 CSV”，查看同一笔报名的结果。
+1. 点击“登录演示账号”，选择参与者 `lin`，输入口令 `ticket-demo`。
+2. 在“发现活动”选中春日创作工作坊，再选“下午共创场 / 普通票”。点击“报名”并确认，请求编号可留空。
+3. 窗口转到“我的票夹”。点击“模拟付款”确认支付 30.00 元，票夹随即显示可复制的入场凭证。点击“取消报名 / 退票”可查看付款和退款两笔记录。
+4. 退出后用组织者 `xinghe_org` 登录，在“活动管理”选中工作坊，点击“库存与名单”，可核对剩余、预占、占用与冻结，并按活动、场次或票种导出 CSV。
 
 交互模式使用本机时间，真实到达场次开始时才能核销。自动演示内的日期仅用于复现实验。
 
@@ -40,7 +41,7 @@ python -m unittest discover -s tests -v
 python tools/count_source.py
 ```
 
-安装了 GNU Make 时可执行 `make build`、`make test`、`make size` 和 `make demo`。要指定解释器，可运行 `make PYTHON=python3 build`。安装 Ruff 的开发环境还可用 `make lint` 检查导入、代码格式和常见错误。
+安装了 GNU Make 时可执行 `make gui`、`make build`、`make test`、`make size` 和 `make demo`。要指定解释器，可运行 `make PYTHON=python3 build`。安装 Ruff 的开发环境还可用 `make lint` 检查导入、代码格式和常见错误。窗口用例会实际打开 Tk 窗口，需在有图形桌面的环境中执行。
 
 ## 源码入口
 
@@ -51,4 +52,5 @@ python tools/count_source.py
 | [bookings.py](ticketing/bookings.py) | 报名、收退款、名额冻结、候补和到期结算 |
 | [operations.py](ticketing/operations.py)、[reports.py](ticketing/reports.py) | 检票、取消、库存统计、CSV 和日志 |
 | [__main__.py](ticketing/__main__.py)、[demo.py](ticketing/demo.py) | 实际启动入口与可重现的全流程演示 |
-| [业务用例](tests/test_ticketing.py)、[菜单用例](tests/test_cli.py) | 规则边界、交互入口与重启后的结果 |
+| [桌面窗口](ticketing/gui/app.py)、[活动编辑器](ticketing/gui/editor.py) | 角色导航、表单、场次与票种选择 |
+| [业务用例](tests/test_ticketing.py)、[菜单用例](tests/test_cli.py)、[桌面用例](tests/test_gui.py) | 规则边界、数据持久化及窗口跨角色操作 |

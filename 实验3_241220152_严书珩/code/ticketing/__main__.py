@@ -2,6 +2,7 @@
 
 import argparse
 import getpass
+import importlib
 import sys
 
 from ticketing import catalog, demo, example, participant, workspace
@@ -35,12 +36,16 @@ def login(desk):
         desk.logout()
 
 
-def interactive(path):
+def interactive(path, *, graphical=False):
     """首次启动准备样例，后续启动打开同一个 SQLite 文件。"""
     desk = Desk(path)
     try:
         if desk.is_new:
             example.seed(desk)
+        if graphical:
+            importlib.import_module("ticketing.gui.app").run(desk)
+            return
+        if desk.is_new:
             print("已创建本地演示账号和春日创作工作坊。")
         print("\n活动票务与报名系统")
         print_results(desk.run(catalog.search))
@@ -64,9 +69,9 @@ def main():
     parser.add_argument(
         "mode",
         nargs="?",
-        choices=("menu", "demo"),
+        choices=("menu", "gui", "demo"),
         default="menu",
-        help="交互菜单或自动演示",
+        help="命令行菜单、桌面窗口或自动演示",
     )
     parser.add_argument(
         "--db",
@@ -78,7 +83,7 @@ def main():
         demo.run()
     else:
         try:
-            interactive(args.db)
+            interactive(args.db, graphical=args.mode == "gui")
         except (EOFError, KeyboardInterrupt):
             print("\n已退出程序。")
 

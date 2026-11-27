@@ -299,6 +299,15 @@ def search(
     )
 
 
+def sale_status(offer, now):
+    """公开列表中的票种按开售、截止和余量显示同一种状态。"""
+    if now < offer["opens"]:
+        return "未开售"
+    if now >= offer["closes"]:
+        return "已截止"
+    return "可候补" if offer["remaining"] == 0 else "可报名"
+
+
 def details(desk, event_id):
     """返回公开的活动版本和当前有效的全部场次票种。"""
     version = current(desk, event_id)

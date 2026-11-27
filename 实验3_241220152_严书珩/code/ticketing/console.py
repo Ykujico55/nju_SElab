@@ -1,9 +1,6 @@
 """各终端菜单共用的输入、日期、金额与活动详情显示。"""
 
-from datetime import datetime, timedelta
-from decimal import Decimal, InvalidOperation
-
-from ticketing import catalog
+from ticketing import catalog, inputs
 from ticketing.core import RuleError, money, show_time
 
 
@@ -19,50 +16,25 @@ def integer(label, default="", *, optional=False):
     value = ask(label, default)
     if not value and optional:
         return None
-    try:
-        return int(value)
-    except ValueError as exc:
-        raise RuleError("请输入整数。") from exc
+    return inputs.number(value)
 
 
 def price(label, default=0):
     """读取元为单位的价格并转换为整数分。"""
-    raw = ask(label, money(default))
-    try:
-        value = Decimal(raw) * 100
-        if (
-            not value.is_finite()
-            or value < 0
-            or value != value.to_integral_value()
-        ):
-            raise RuleError("票价须为非负金额，最多两位小数。")
-        return int(value)
-    except InvalidOperation as exc:
-        raise RuleError("请输入正确的票价。") from exc
+    return inputs.cents(ask(label, money(default)))
 
 
 def timestamp(label, default=None):
     """读取本机时间。示例 2027-03-20 10:00。"""
     existing = show_time(default) if default is not None else ""
     raw = ask(f"{label} (YYYY-MM-DD HH:MM)", existing)
-    try:
-        return int(datetime.fromisoformat(raw).timestamp())
-    except ValueError as exc:
-        raise RuleError("请输入有效的日期和时间。") from exc
+    return inputs.timestamp(raw)
 
 
 def date_bound(label, *, include_day=False):
     """查询结束日期包含当天，转换为次日零时的上界。"""
     raw = ask(label + " (YYYY-MM-DD，可留空)")
-    if not raw:
-        return None
-    try:
-        day = datetime.strptime(raw, "%Y-%m-%d")
-    except ValueError as exc:
-        raise RuleError("日期格式应为 YYYY-MM-DD。") from exc
-    if include_day:
-        day += timedelta(days=1)
-    return int(day.timestamp())
+    return inputs.day_bound(raw, include_day=include_day)
 
 
 def yes(label, default=False):
@@ -124,14 +96,7 @@ def browse(desk):
 
 def print_offer(row, now):
     """显示一个票种在当前时刻是否有余票。"""
-    if now < row["opens"]:
-        sale = "未开售"
-    elif now >= row["closes"]:
-        sale = "已截止"
-    elif row["remaining"] == 0:
-        sale = "可候补"
-    else:
-        sale = "可报名"
+    sale = catalog.sale_status(row, now)
     print(
         f"    票种 {row['id']}  {row['name']}  {money(row['cents'])} 元"
         f"  余 {row['remaining']}/{row['capacity']}  {sale}"
@@ -165,27 +130,35 @@ def public_detail(desk, event_id=None):
         print_offer(row, desk.now)
 
 
-def show_plan(plan):
-    """用场次和票种逐层展示组织者正在编辑或管理员正在审核的配置。"""
-    print(f"{plan.title}  |  {plan.place}")
-    print(f"简介：{plan.description}")
-    print(f"举办证明：{plan.proof}")
-    print("需要实名" if plan.named else "无需实名")
+def plan_text(plan):
+    """将同一版配置显示在命令行或桌面的审核详情中。"""
+    lines = [
+        f"{plan.title}  |  {plan.place}",
+        f"简介：{plan.description}",
+        f"举办证明：{plan.proof}",
+        "需要实名" if plan.named else "无需实名",
+    ]
     if not plan.sessions:
-        print("尚未配置场次。")
+        lines.append("尚未配置场次。")
     for index, session in enumerate(plan.sessions, 1):
-        print(
+        lines.append(
             f"  第 {index} 场 {session.name}  容量 {session.capacity}"
             f"  每人限购 {session.person_limit}"
         )
-        print(
+        lines.append(
             f"    报名 {show_time(session.opens)} 至 {show_time(session.closes)}"
         )
-        print(
+        lines.append(
             f"    举办 {show_time(session.starts)} 至 {show_time(session.ends)}"
         )
         for position, ticket in enumerate(session.tickets, 1):
-            print(
+            lines.append(
                 f"    {position}. {ticket.name}  {money(ticket.cents)} 元"
                 f"  共 {ticket.capacity} 张"
             )
+    return "\n".join(lines)
+
+
+def show_plan(plan):
+    """在终端输出完整的场次与票种配置。"""
+    print(plan_text(plan))
