@@ -1,0 +1,169 @@
+@startuml
+title 活动票务与报名系统 · 类图（二）\n报名、候补、凭证与容量账
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 13
+skinparam dpi 150
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam packageStyle rectangle
+skinparam ArrowColor #52677E
+skinparam class {
+  BackgroundColor #EFF5FB
+  BorderColor #496B8E
+  HeaderBackgroundColor #DCEAF7
+}
+skinparam note {
+  BackgroundColor #F5F7FA
+  BorderColor #9EB0C2
+}
+hide empty members
+
+class "普通参与者账号" as ParticipantAccount <<引用类图一>>
+class "场次" as EventSession <<引用类图一>>
+class "票种" as TicketType <<引用类图一>>
+
+class "报名明细" as Registration {
+  - registrationId: UUID
+  - status: RegistrationStatus
+  - identityKey: String [0..1]
+  - realName / maskedIdentity: String [0..1]
+  - createdAt / paymentDeadline: Instant
+  - cancellationRequested: Boolean
+  - rowVersion: Integer
+  + transition(expectedState, targetState)
+  + countsTowardLimit(): Boolean
+  + canCheckIn(now): Boolean
+}
+class "入场凭证" as Credential {
+  - credentialId: UUID {unique}
+  - tokenDigest: String {unique}
+  - status: CredentialStatus
+  - usedAt: Instant [0..1]
+  + invalidate(reason)
+  + consumeOnce(now): Boolean
+}
+class "候补项" as WaitlistEntry {
+  - waitlistId: UUID
+  - identityKey: String [0..1]
+  - joinedAt: Instant
+  - status: WaitlistStatus
+  + withdraw()
+  + isEligible(now, limit): Boolean
+}
+class "支付交易" as PaymentRecord {
+  - paymentRecordId: UUID
+  - transactionId: String {unique}
+  - amount: Decimal
+  - status: PaymentStatus
+  - paidAt: Instant [0..1]
+  - failureReason: String [0..1]
+  + confirmBeforeDeadline(now): Boolean
+  + reconcile(result)
+}
+class "支付通知记录" as PaymentNotification {
+  - notificationRecordId: UUID {unique}
+  - sourceNotificationId: String
+  - receivedAt: Instant
+  - reportedPaidAt: Instant [0..1]
+  - reportedStatus / handlingResult: String
+}
+class "退款尝试" as RefundRecord {
+  - refundRecordId: UUID
+  - refundTransactionId: String {unique}
+  - paymentTransactionId: String
+  - amount: Decimal
+  - status: RefundStatus
+  + retryIfUnfinished()
+}
+class "票种容量账" as CapacityLedger {
+  - remaining / reserved: Integer
+  - occupied / frozen: Integer
+  - configuredCapacity: Integer
+  + transfer(from, to, count)
+  + assertConservation(): Boolean
+}
+class "名额冻结记录" as SeatFreeze {
+  - freezeId: UUID
+  - releaseAt: Instant [0..1]
+  - reason: String
+  - released: Boolean
+  + releaseOnce(now)
+}
+class "请求去重记录" as RequestRecord {
+  - accountId / requestId: UUID
+  - parameterHash: String
+  - status / resultRef: String
+  + sameParameters(hash): Boolean
+  + replayResult()
+}
+class "操作日志" as OperationLog {
+  - logId / accountId / sessionId: UUID
+  - role / objectRef / action: String
+  - requestId / occurredAt: String
+  - beforeState / afterState: String
+  - result / reason: String
+}
+
+ParticipantAccount "1" -- "0..*" Registration
+EventSession "1" -- "0..*" Registration
+TicketType "1" -- "0..*" Registration
+Registration "1" -- "0..1" Credential
+Registration "1" -- "0..*" PaymentRecord
+Registration "1" -- "0..*" RefundRecord
+ParticipantAccount "1" -- "0..*" WaitlistEntry
+EventSession "1" -- "0..*" WaitlistEntry
+TicketType "1" -- "0..*" WaitlistEntry
+WaitlistEntry "0..1" -- "0..1" Registration : 递补后才关联
+TicketType "1" *-- "1" CapacityLedger
+Registration "1" -- "0..*" SeatFreeze
+SeatFreeze "0..*" -- "1" CapacityLedger
+RequestRecord "1" -- "0..1" Registration : 报名请求结果
+Registration ..> OperationLog : 状态变化记日志
+PaymentRecord "1" -- "0..*" RefundRecord : 退款尝试
+PaymentRecord "1" *-- "0..*" PaymentNotification : 保留每次通知
+
+note bottom of Registration
+  每条明细 = 一个名额；票种必须属于所关联场次。
+  同场次跨票种合并限购，同时校验账号与实名证件。
+  待支付、待核实、已报名、已签到、退款中、已过期均占限购；
+  只有已取消、已退款释放限购。REQ-005、REQ-007
+end note
+
+note bottom of Credential
+  成功出票后恰有一张，失效后保留记录。
+  重复回调不能创建第二张凭证。
+  由服务端验证签发记录及当前状态。
+  REQ-007、REQ-010、REQ-015
+end note
+
+note bottom of WaitlistEntry
+  有效候补按 账号+场次+票种 唯一；
+  实名另按 证件+场次+票种 去重。
+  按 joinedAt、waitlistId 排序；递补前不占名额。
+  REQ-009
+end note
+
+note bottom of CapacityLedger
+  容量 = 剩余 + 预占 + 已报名占用 + 冻结。
+  待支付/待核实 → 预占；已报名/签到/过期 → 占用；
+  正常退票的退款中、成功退回后 2 分钟 → 冻结。
+  冻结记录到期后按候补优先分配；不得重复增加余量。
+  取消对象保留账目且禁止销售。REQ-008、REQ-013
+end note
+
+note bottom of RequestRecord
+  UNIQUE(accountId, requestId)，参数变化拒绝。
+  占额、限购、明细、凭证、状态与日志在事务内一致更新。
+  交易入账按交易号去重；同笔付款只成功退款一次。
+  每条明细最多一笔成功付款用于有效出票。
+  到达付款截止即拒绝新支付，不扣款、不出票、不建迟付退款。
+  明确未付的超时明细释放名额和限购，但保留失败历史。
+  期限内已成功付款的通知可晚到，按原 paidAt 核实。
+  REQ-006、REQ-007、REQ-017
+end note
+
+footer 基线：Lab1需求 + 2026-11-13用户确认 · 逾期支付直接失败；通知到达时间不等于付款时间
+@enduml

@@ -1,0 +1,78 @@
+@startuml
+title 活动票务与报名系统 · 活动图（二）\n名额释放后的候补优先递补
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 13
+skinparam dpi 150
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam ArrowColor #52677E
+skinparam activity {
+  BackgroundColor #EFF5FB
+  BorderColor #496B8E
+  DiamondBackgroundColor #DCEAF7
+  DiamondBorderColor #496B8E
+}
+skinparam note {
+  BackgroundColor #F5F7FA
+  BorderColor #9EB0C2
+}
+
+start
+:收到未付预占释放或2分钟冻结到期事件;
+partition "候补优先的原子分配" {
+  :在事务内重新检查活动/场次/票种及报名时间;
+  if (已取消或已截止？) then (是)
+    :结束剩余候补；名额留账但不再销售;
+    stop
+  endif
+  :按加入时间、候补编号选择队首；
+跳过退出/超限/资格失效者;
+  if (不存在有效候补？) then (是)
+    :本次名额转为公开剩余；提交事务;
+    stop
+  endif
+  :锁定账号/实名证件限购范围与该名额；
+再次校验后原子递补，创建一条报名明细;
+  if (免费票？) then (是)
+    :转已报名；计入占用；
+签发唯一凭证并发送站内消息；提交事务;
+    stop
+  else (付费票)
+    :转待支付并计入预占；
+截止=min(现在+5分钟,报名截止)；提交事务;
+  endif
+}
+
+partition "递补后的支付确认" {
+  :发送站内消息，等待付款或到期；
+明确未付但未到期可继续付款;
+  if (有效期内支付成功且可履约？) then (是)
+    :预占转占用；转已报名；签发唯一凭证;
+    stop
+  else (否)
+    if (支付结果不明？) then (是)
+      :转待核实；保留名额与限购；后台核实;
+      stop
+    else (结果明确)
+      if (期限内已付款但活动取消/不可履约？) then (是)
+        :进入正常全额退款；禁止出票；记录重试进度;
+        stop
+      else (明确未付且到期)
+        :原子取消本轮递补并释放限购；
+名额立即再次进入本图分配流程;
+        stop
+      endif
+    endif
+  endif
+}
+
+legend bottom left
+  REQ-005～REQ-009、REQ-013、REQ-017。
+  普通抢票不能绕过有效候补；等待用户付款不持有数据库事务。
+  分配中的名额仍记原分类，事务提交才转移，不形成第五类容量。
+  任务重试不重复分配；候补未递补前不占容量；全程记录操作日志。
+  到达5分钟或报名截止后新支付直接失败，不扣款、不产生迟付退款。
+endlegend
+footer 基线：Lab1需求 + 2026-11-13用户确认 · 前序取消/退款见活动图（一）
+@enduml

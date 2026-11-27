@@ -1,0 +1,177 @@
+@startuml
+title 活动票务与报名系统 · 类图（一）\n活动版本、组织认证与权限
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 13
+skinparam dpi 150
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 30
+skinparam packageStyle rectangle
+skinparam ArrowColor #52677E
+skinparam class {
+  BackgroundColor #EFF5FB
+  BorderColor #496B8E
+  HeaderBackgroundColor #DCEAF7
+}
+skinparam package {
+  BackgroundColor #FAFCFE
+  BorderColor #9EB0C2
+}
+skinparam note {
+  BackgroundColor #F5F7FA
+  BorderColor #9EB0C2
+}
+hide empty members
+
+package "身份与组织" {
+  abstract class "账号" as Account {
+    - accountId: UUID
+    - role: Role {readOnly}
+    - enabled: Boolean
+    + canOperate(action, object): Boolean
+  }
+  class "普通参与者账号" as ParticipantAccount {
+    + applyForRegistration()
+    + manageOwnTickets()
+  }
+  class "组织者账号" as OrganizerAccount {
+    + manageOwnOrganization()
+    + submitActivityVersion()
+  }
+  class "检票人员账号" as InspectorAccount {
+    + checkAuthorizedActivity()
+  }
+  class "平台管理员账号" as AdminAccount {
+    + reviewCertification()
+    + reviewActivityVersion()
+  }
+  class "登录会话" as LoginSession {
+    - sessionId: UUID
+    - expiresAt: Instant
+    + isValid(now): Boolean
+  }
+  class "组织" as Organization {
+    - organizationId: UUID
+    - name: String
+    - certified: Boolean
+    + canSubmitActivity(): Boolean
+  }
+  class "组织认证申请" as Certification {
+    - applicationId: UUID
+    - state: CertificationState
+    - submittedAt: Instant
+    - resubmitDeadline: Instant
+    + resubmit(materials, now)
+    + closeIfOverdue(now)
+  }
+  class "认证提交与审核记录" as CertificationRevision {
+    - revisionId: UUID
+    - materialRefs: List<String>
+    - submittedAt: Instant
+    - reviewerId: UUID
+    - result / reason: String
+  }
+
+class "活动检票授权" as CheckinGrant {
+  - grantId: UUID
+  - grantedBy: UUID
+  - expiresAt: Instant
+  - revoked: Boolean
+  + allows(activityId, now): Boolean
+}
+
+
+}
+
+package "活动配置与版本" {
+  class "活动" as Activity {
+    - activityId: UUID
+    - currentVersionId: UUID
+    - rowVersion: Integer
+    - cancelled: Boolean
+    - configurationLockedAt: Instant [0..1]
+    + earliestEnrollmentStart(): Instant
+    + isConfigurationLocked(now): Boolean
+    + edit(expectedVersion)
+    + cancel(scope, reason, now)
+  }
+  class "活动版本" as ActivityVersion {
+    - versionId: UUID
+    - versionNo: Integer
+    - title / description / place: String
+    - state: ReviewState
+    - proofRefs: List<String>
+    - realNameRequired: Boolean
+    + submitForReview(now)
+    + withdraw()
+    + publish(review)
+  }
+  class "场次" as EventSession {
+    - sessionId: UUID
+    - startsAt / endsAt: Instant
+    - enrollStartsAt / enrollEndsAt: Instant
+    - capacity / unallocated: Integer
+    - perPersonLimit: Integer = 1
+    - cancelled: Boolean
+    + isEnrollmentOpen(now): Boolean
+    + validateCapacity(): Boolean
+  }
+  class "票种或报名类别" as TicketType {
+    - ticketTypeId: UUID
+    - name: String
+    - price: Decimal
+    - capacity: Integer
+    - cancelled: Boolean
+    + isFree(): Boolean
+  }
+  class "活动审核记录" as ActivityReview {
+    - reviewId: UUID
+    - submittedAt / reviewedAt: Instant
+    - reviewerId: UUID
+    - result / reason: String
+    + appliesTo(versionId): Boolean
+  }
+
+
+}
+
+Account <|-- ParticipantAccount
+Account <|-- OrganizerAccount
+Account <|-- InspectorAccount
+Account <|-- AdminAccount
+note top of Account
+  {complete, disjoint} 四种身份完整且互斥。
+  每个账号创建时只绑定一种身份，之后不可切换。
+  普通参与者账号才可购票或候补；工作账号禁止私用。
+end note
+Organization "1" -- "1" OrganizerAccount : 唯一组织工作账号
+Account "1" -- "0..*" LoginSession : 登录
+Organization "1" -- "0..*" Certification : 申请
+Certification "1" *-- "1..*" CertificationRevision : 保留历次材料
+Organization "1" -- "0..*" Activity : 主办
+Activity "1" *-- "1..*" ActivityVersion : 历史版本
+ActivityVersion "1" *-- "0..*" EventSession : 包含
+EventSession "1" *-- "0..*" TicketType : 配置
+ActivityVersion "1" -- "0..*" ActivityReview : 审核精确版本
+InspectorAccount "1" -- "0..*" CheckinGrant : 被授权检票员
+Activity "1" -- "0..*" CheckinGrant : 授权范围
+AdminAccount ..> ActivityReview : 审核精确活动版本
+
+legend bottom
+  |<#DCEAF7> **身份与认证：REQ-001、REQ-002、REQ-014、REQ-016** |<#DCEAF7> **版本与容量：REQ-003、REQ-011、REQ-013** |
+  | 一个账号恰为一种具体身份；角色固定，不相互切换。 | 草稿/驳回可修改；待审版本必须先撤回。 |
+  | 工作账号不购票；组织者数据按组织隔离。 | 已通过未开售版本修改后撤下入口、旧审核失效。 |
+  | 组织账号支持多个会话；日志区分账号和会话。 | 最早场次开售时锁定活动整版，未开售场次也不能改。 |
+  | 检票员按活动授权，不能导出名单或查询日志。 | 本次活动申请采用：提前至少14天，7个工作日内审核。 |
+  | 认证驳回后7天内沿原申请补交，逾期关闭。 | 草稿允许未配全；提交审核时须有场次及票种。 |
+  | 关闭后重新申请另建编号，历史材料完整保留。 | 报名开始 < 报名截止 <= 场次开始 < 场次结束。 |
+  | 认证人工审核没有固定工作日期限。 | 场次容量 = 各票种容量之和 + 未分配容量。 |
+  | 活动结束后检票授权失效。 | 未分配容量不出售；局部取消不影响其他有效票种。 |
+  |  | 活动整体取消须早于所有场次开始。 |
+endlegend
+footer 基线：Lab1需求 + 2026-11-13用户确认 · 账号四身份互斥；最早开售锁定整版
+@enduml

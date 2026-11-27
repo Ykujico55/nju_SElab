@@ -1,0 +1,52 @@
+@startuml
+title 活动票务与报名系统 · 活动版本状态图\n创建、审核、重提、发布与整版锁定
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 14
+skinparam dpi 150
+skinparam shadowing false
+skinparam nodesep 45
+skinparam ranksep 40
+skinparam ArrowColor #52677E
+skinparam state {
+  BackgroundColor #EFF5FB
+  BorderColor #496B8E
+}
+skinparam note {
+  BackgroundColor #F5F7FA
+  BorderColor #9EB0C2
+}
+state "草稿" as Draft
+state "待审核" as Pending
+state "已驳回" as Rejected
+state "已发布 · 未开售" as Published
+state "已发布 · 整版锁定" as Locked
+state "已取消" as Cancelled
+
+[*] -down-> Draft : 已认证组织者创建
+Draft -down-> Pending : 校验通过，提交当前版本
+Pending -right-> Rejected : 管理员驳回\n原因必填
+Rejected -up-> Draft : 根据意见修订为新版本
+Pending -left-> Draft : 组织者撤回
+Pending -down-> Published : 管理员通过当前精确版本\n立即发布
+Published -left-> Draft : 最早开售前修改\n旧审核失效、撤下入口\n生成新版本
+Published -down-> Locked : now >= 所有场次中最早的报名开始时刻
+Published -right-> Cancelled : 有权限、有原因\n所有场次均未开始
+Locked -right-> Cancelled : 有权限、有原因\n所有场次均未开始
+
+legend bottom left
+  |<#DCEAF7> **版本、权限与校验** |
+  | 最早开售后锁定活动整版，含尚未开售的晚场；简介、场次和票种均不可改。 |
+  | 报名、核销、退票和授权仍按原规则办理。 |
+  | 状态跟踪活动的当前配置；切换新版本时保留旧版本和审核记录。 |
+  | 组织者账号不能审核；管理员账号不能购票，账号身份固定。 |
+  | 待审须先撤回再修改；旧版本/已撤回/已处理的审核请求拒绝。 |
+  | 时间和容量非法时保留输入并定位错误，不提交审核。 |
+  | 活动申请提前至少14天，活动审核7个工作日内完成。 |
+  | **页面走查** |
+  | UI08创建 → UI09双场次配置 → UI13审核。 |
+  | UI08B驳回 → UI09C修订v2 → UI13重审 → UI08C发布成功。 |
+  | UI09B展示票种容量超限纠错；每场票种容量合计不得超出场次容量。 |
+endlegend
+footer 2026-11-13用户确认：最早开售锁定整版 · REQ-001、REQ-003、REQ-005、REQ-013
+@enduml

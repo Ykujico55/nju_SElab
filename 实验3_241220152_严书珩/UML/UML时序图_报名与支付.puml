@@ -1,0 +1,109 @@
+@startuml
+title 活动票务与报名系统 · 时序图（一）\n报名受理、模拟支付与异常恢复
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 13
+skinparam dpi 150
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam sequenceMessageAlign center
+skinparam BoxPadding 8
+hide footbox
+skinparam ArrowColor #52677E
+skinparam sequence {
+  ParticipantBackgroundColor #EFF5FB
+  ParticipantBorderColor #496B8E
+  LifeLineBorderColor #9EB0C2
+  GroupBackgroundColor #F5F8FC
+  GroupBorderColor #9EB0C2
+  BoxBackgroundColor #FAFCFE
+}
+skinparam note {
+  BackgroundColor #F5F7FA
+  BorderColor #9EB0C2
+}
+
+actor "参与者" as User
+boundary "报名界面" as UI
+control "报名服务" as Service
+database "事务数据库" as DB
+participant "模拟支付接口" as Pay
+control "恢复与到期任务" as Worker
+
+User -> UI : 选择场次/票种，提交报名
+UI -> Service : 账号 + 请求编号 + 参数 + 实名资料（按需）
+Service -> Service : 验证固定身份为普通参与者及参数格式
+Service -> DB : 开启事务；登记 UNIQUE(账号,请求编号)
+alt 请求编号已存在
+  DB --> Service : 原参数摘要与处理结果
+  Service -> DB : 结束去重事务，释放锁
+  Service --> UI : 相同参数：原结果/处理中\n不同参数：拒绝
+else 首次有效请求
+  Service -> DB : 锁定场次限购范围（账号及实名证件）\n锁定票种容量；重检活动状态与服务端时间
+  note over Service,DB
+    同场次跨票种合并限购，防止同账号/证件并发绕过。
+    报名区间为 [开始, 截止)；不可用名额含冻结与未分配容量。
+    释放名额先处理有效候补，普通请求不得插队。
+  end note
+  alt 无名额 / 超限 / 过期 / 活动不可报名
+    Service -> DB : 结束事务；保存可重放业务结果与失败日志
+    Service --> UI : 明确拒绝；售罄可另行主动加入候补
+  else 校验通过
+    Service -> DB : 原子占1席 + 创建1条明细 + 占用限购
+    alt 免费
+      Service -> DB : 已报名；剩余→占用；创建唯一凭证\n保存结果与日志；提交
+      Service --> UI : 报名成功及凭证
+    else 付费
+      Service -> DB : 待支付；剩余→预占；保存支付截止\n保存结果与日志；提交
+      Service --> UI : 待支付，截止=min(占额+15分钟,报名截止)
+      note over Service,Pay
+        不在数据库事务内等待用户付款或远程接口。
+        模拟接口调用、回调和查单都使用唯一交易标识。
+      end note
+      User -> UI : 确认模拟支付
+      UI -> Service : 支付请求（报名编号、支付请求编号）
+      Service -> DB : 读取支付截止和报名状态；查询原交易结果
+      alt 同一支付请求已经成功
+        Service --> UI : 返回原成功结果，不重复付款
+      else 首次支付且当前时间已到截止 / 报名已取消
+        Service -> DB : 记录支付拒绝；明确未付时取消并释放一次
+        Service --> UI : 支付失败：资格已过期；未扣款、无迟付退款
+      else 尚在支付窗口且名额有效
+      Service -> Pay : 原子校验窗口和资格后确认模拟支付\n到达截止直接拒绝，查单按原交易号
+      Pay --> Service : 成功 / 明确未付 / 结果未知
+      alt 有效期内付款且仍可履约且无取消意图
+        Service -> DB : 事务检查当前状态与交易去重\n预占→占用；已报名；唯一出票；记日志
+        Service --> UI : 支付与报名成功
+      else 支付结果未知
+        Service -> DB : 转待核实；保留预占/限购；记录待恢复任务
+        Service --> UI : 待核实，暂不出票或放票
+      else 明确未付
+        Service --> UI : 支付未完成；有效期内可重试
+        Worker -> DB : 到期且仍确定未付：幂等取消、释放限购\n立即进入候补优先分配，不冻结2分钟
+      else 期限内已付款，随后活动取消 / 无法履约
+        Service -> DB : 记录全额退款任务；禁止出票\n按实际占额情况更新容量，避免重复释放
+        Service -> Pay : 幂等全额退款
+        Pay --> Service : 成功 / 失败 / 未知
+        Service -> DB : 持久化结果；失败/未知保留未完成并重试
+        Service --> UI : 展示退款进度
+      end
+      end
+    end
+  end
+end
+
+group 故障恢复与重复/乱序通知（REQ-017）
+  Worker -> DB : 读取待核实/待退款/到期任务
+  Worker -> Pay : 按交易号查明支付、退款结果
+  Pay --> Worker : 已知结果或依赖仍不可用
+  Worker -> DB : 事务对齐明细、凭证、容量、限购、交易和日志\n同一结果只处理一次；旧通知不得重新激活失效票
+  note over DB,Worker
+    期限内付款且可履约补票；已付但不能履约全额退款；未付按规则释放。
+    通知接收可以晚于截止，但付款成功时刻必须早于支付截止。
+    逾期新支付被拒绝，不产生付款、入场权或迟付退款。
+    必需依赖恢复后60秒内对齐；退款接口未恢复不假报成功。
+    最后一席最多一个事务成功，容量始终守恒。REQ-006、REQ-013。
+  end note
+end
+footer 基线：Lab1需求 + 2026-11-13用户确认 · 固定参与者身份；支付窗口与付款通知分开判断
+@enduml

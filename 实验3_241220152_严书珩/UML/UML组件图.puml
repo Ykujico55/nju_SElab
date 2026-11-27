@@ -1,0 +1,109 @@
+@startuml
+title 活动票务与报名系统 · 组件图\n模块边界与主要调用关系
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 13
+skinparam dpi 150
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam nodesep 35
+skinparam ranksep 35
+skinparam ArrowColor #52677E
+skinparam component {
+  BackgroundColor #EFF5FB
+  BorderColor #496B8E
+}
+skinparam rectangle {
+  BackgroundColor #FAFCFE
+  BorderColor #9EB0C2
+}
+skinparam database {
+  BackgroundColor #E3EDF7
+  BorderColor #496B8E
+}
+skinparam note {
+  BackgroundColor #F5F7FA
+  BorderColor #9EB0C2
+}
+
+rectangle "用户界面" {
+  [公众与参与者界面] as UserUI
+  [组织者工作台] as OrganizerUI
+  [管理员工作台] as AdminUI
+  [手机联网验票页] as CheckinUI
+}
+
+rectangle "单体应用后端（模块化设计）" {
+  [接口入口与访问控制\n身份 / 角色 / 组织 / 会话] as API
+  rectangle "业务模块：通过统一服务接口受理请求" as Business {
+    [组织认证与活动配置\n版本审核 / 发布 / 分层取消] as Activity
+    [报名与名额管理\n限购 / 幂等 / 状态机 / 容量账] as Registration
+    [模拟支付与退款\n截止校验 / 交易去重 / 核实] as Payment
+    [候补与站内消息\n队列 / 递补 / 通知] as Waitlist
+    [凭证与核销\n签发 / 活动授权 / 一次核销] as Checkin
+    rectangle "查询与审计接口" {
+      [公开活动查询\n组合筛选 / 分页 / 统一余量] as Query
+      [名单与统计\n快照CSV / 脱敏 / 容量统计] as Reporting
+      [操作日志\n追加记录 / 授权组合查询] as Audit
+    }
+  }
+  [后台任务\n超时 / 冻结到期 / 缺席 / 恢复重试] as Jobs
+  [统一事务与持久化接口\nRepository / UnitOfWork] as Persistence
+}
+database "关系数据库\n业务记录 / 约束 / 日志 / 任务进度" as DB
+component "本地模拟支付接口\n成功 / 失败 / 未知 / 正常退款" as Simulator
+
+UserUI --> API
+OrganizerUI --> API
+AdminUI --> API
+CheckinUI --> API
+API --> Business : 授权后调用服务
+Registration --> Payment : 支付与退款
+Registration --> Checkin : 唯一凭证
+Registration <--> Waitlist : 释放事件 / 递补建单
+Activity --> Registration : 取消范围与逐笔处置
+Payment --> Simulator : 模拟调用 / 查单
+Jobs --> Business : 幂等触发到期与恢复处理
+Business --> Persistence : 统一事务写入 / 一致读取
+Persistence --> DB
+Query -[hidden]right-> Reporting
+Reporting -[hidden]right-> Audit
+
+note right of API
+  每个业务接口在服务端检查权限。
+  公共查询可匿名；参与者只操作本人。
+  账号固定一种身份；工作账号不购票、不候补。
+  组织者隔离本组织数据，最早开售后锁定整版。
+  检票员仅按活动授权验票，不能导出或查日志。
+  REQ-001、REQ-016
+end note
+
+note right of Persistence
+  原子事务：库存转移 + 限购检查 + 状态更新。
+  唯一约束：请求编号、凭证、有效候补、交易入账。
+  关键操作含失败均写日志（至少保存 180 天）；
+  已回滚业务失败由独立日志事务追加。
+  查询与统计共用容量口径；导出使用一致快照。
+  REQ-006、REQ-007、REQ-012～REQ-014
+end note
+
+note bottom of Jobs
+  持久化任务与幂等处理支持重启后续做。
+  包含认证补交关闭、支付到期、冻结释放、
+  场次结束缺席与活动结束授权失效。
+  依赖恢复后 60 秒内对齐支付、凭证、状态和库存；
+  退款依赖恢复前不假报成功。REQ-017
+  逾期新支付直接失败；期限内成功的晚到通知仍核实。
+  REQ-018 的压测环境与阈值仍待确认，图中不声称达标。
+end note
+
+legend bottom left
+  实线箭头 = 主要调用/访问；内部模块不代表独立部署服务。
+  所有关键业务操作通过统一日志接口留痕，省略重复连线。
+  业务模块统一通过持久化接口访问数据库，省略逐模块连线。
+  不接真实支付、余额托管、闸机、离线验票、动态码或外部实名服务。
+endlegend
+footer 基线：Lab1需求 + 2026-11-13用户确认 · REQ-001～REQ-018
+@enduml
