@@ -27,8 +27,13 @@ def cents(raw):
 
 
 def timestamp(raw):
+    """本地时间只接受 00 到 23 时，编辑窗口回填时可带秒。"""
+    pattern = "%Y-%m-%d %H:%M"
+    if raw.count(":") == 2:
+        pattern += ":%S"
     try:
-        return int(datetime.fromisoformat(raw).timestamp())
+        value = datetime.strptime(raw.replace("T", " ", 1), pattern)
+        return int(value.timestamp())
     except (ValueError, OverflowError, OSError) as exc:
         raise RuleError("请输入有效的本机日期和时间。") from exc
 

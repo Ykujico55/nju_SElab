@@ -115,14 +115,21 @@ class DateTest(unittest.TestCase):
             int(datetime(2027, 1, 15, 8, 30).timestamp()),
         )
 
+        for text in ("2027-01-15 23:59:59", "2027-01-15T23:59:59"):
+            with self.subTest(text=text):
+                self.assertEqual(
+                    inputs.timestamp(text),
+                    int(datetime(2027, 1, 15, 23, 59, 59).timestamp()),
+                )
+
     def test_invalid_clock(self):
-        with self.assertRaises(RuleError):
-            inputs.timestamp("2027-01-15 24:00")
+        for text in ("2027-01-15 24:00", "2027-01-15 24:00:00", "2027-01-15"):
+            with self.subTest(text=text), self.assertRaises(RuleError):
+                inputs.timestamp(text)
 
     def test_platform_rejects_calendar_conversion(self):
         # Windows 和 Linux 的可表示范围不同。只替代系统时间转换错误。
         with patch("ticketing.inputs.datetime") as dates:
-            dates.fromisoformat.return_value.timestamp.side_effect = OSError
             dates.strptime.return_value.timestamp.side_effect = OSError
             with self.assertRaises(RuleError):
                 inputs.timestamp("0001-01-01 00:00")

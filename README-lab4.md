@@ -6,7 +6,7 @@
 
 先执行 `python -m unittest discover -s tests -v`。测试只创建内存库或临时数据库，不会使用实际报名数据。Linux 没有桌面时可用 `xvfb-run -a` 启动这一命令。CI 以 Python 3.12 运行同一套用例。
 
-- [输入转换](tests/test_inputs.py) 检查金额、整数、日期区间和场次时间。表单票价使用普通十进制元，最多两位小数，入库时按整数分保存。金额不能使用科学计数法。
+- [输入转换](tests/test_inputs.py) 检查金额、整数、日期区间和场次时间。表单票价使用普通十进制元，最多两位小数，入库时按整数分保存。金额不能使用科学计数法。场次时间按本地 YYYY-MM-DD HH:MM 输入，可以保留秒数。小时范围为 00 至 23，次日零时请填写次日的 00:00。
 - [活动边界](tests/test_catalog_bounds.py) 检查容量、限购、整数分、页码和修订失败后的库存。
 - [跨模块流程](tests/test_flow.py) 使用真实 SQLite 文件，走完认证、送审、报名、付款、退票、重启、递补、核销和导出。
 - [菜单](tests/test_cli.py) 与 [窗口](tests/test_gui.py) 验证输入错误后仍能继续操作。
